@@ -42,7 +42,7 @@ ebook-template-quarto/
 | `index.qmd` | Halaman awal buku, termasuk informasi dan pengantar penulis |
 | `chapters/` | Menyimpan setiap bab buku dalam format `.qmd` |
 | `references/` | Menyimpan daftar pustaka BibTeX dan halaman referensi |
-| `images/` | Menyimpan sampul, logo, foto penulis, dan gambar pendukung bab |
+| `` | Menyimpan sampul, logo, foto penulis, dan gambar pendukung bab |
 | `assets/` | Menyimpan CSS dan konfigurasi LaTeX |
 | `data/` | Menyimpan dataset pendukung buku |
 | `R/` | Menyimpan skrip R pendukung |
@@ -93,7 +93,7 @@ Bagian `sidebar.tools` pada `_quarto.yml` menambahkan tombol **Pratinjau PDF** d
 
 Pada situs HTML, arahkan kursor ke tautan web untuk melihat alamatnya. Tautan silang Quarto untuk gambar, tabel, dan rumus menampilkan pratinjau target; gunakan caption dan label seperti `fig-...`, `tbl-...`, atau `eq-...`, lalu rujuk dengan `@fig-...`, `@tbl-...`, atau `@eq-...`. Klik tautan silang untuk menuju target.
 
-Cover PDF diatur melalui `assets/preamble.tex` dan memakai `images/Cover.png`; sesuaikan path tersebut jika mengganti gambar cover. Foto penulis menggunakan gambar Quarto agar tampil di HTML dan PDF.
+Cover PDF diatur melalui `assets/preamble.tex` dan memakai `images/poster.png`; sesuaikan path tersebut jika mengganti gambar  Foto penulis menggunakan gambar Quarto agar tampil di HTML dan PDF.
 
 Tanggal di halaman depan diambil dari `date: today` pada `_quarto.yml`, sehingga diperbarui setiap kali situs dirender.
 

@@ -1,20 +1,16 @@
 ---
 # title: "Kata Pengantar"
-author: "Bakti Siregar, M.Sc."
+author: "Nasywa Zakkiyah Tafsir"
 description: "Deskripsi Singkat"
 ---
 
 # Kata Pengantar {.unnumbered}
 
-Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Quarto Template"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
+Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang dapat mempersembahkan eBook **"Introduction to Statistics"** kepada para pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan menerbitkan dokumen secara profesional.
 
-Quarto merupakan perangkat *open-source scientific and technical publishing* yang memungkinkan pengguna mengintegrasikan teks, kode pemrograman, hasil analisis, visualisasi data, serta berbagai elemen pendukung lainnya ke dalam satu dokumen. Dengan Quarto, proses penulisan dan publikasi dapat dilakukan secara lebih terstruktur, reproducible, dan efisien dalam berbagai format keluaran, seperti HTML, PDF, Microsoft Word, serta format publikasi lainnya.
+eBook ini disusun untuk memberikan pemahaman mengenai dasar-dasar statistika, mulai dari pengenalan statistika dan data, jenis-jenis data, populasi dan sampel, teknik pengumpulan data, penyajian data, hingga konsep statistika deskriptif seperti mean, median, modus, serta ukuran penyebaran data. Materi disajikan secara bertahap dengan bahasa yang sederhana agar mudah dipahami oleh pembaca, khususnya mahasiswa yang baru mengenal statistika.
 
-Contoh sitasi: tuliskan `[@xie2015]` untuk merujuk entri `xie2015` di `references/book.bib`. Pada hasil render, sitasinya tampil seperti ini [@xie2015].
-
-Melalui eBook ini, pembaca akan diperkenalkan pada penggunaan template Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi, penulisan dokumen menggunakan Markdown, integrasi kode pemrograman, pengelolaan referensi, hingga proses *rendering* menjadi dokumen yang siap digunakan dan dipublikasikan.
-
-Materi disusun secara bertahap agar mudah dipahami dan dipraktikkan, termasuk oleh pengguna yang baru pertama kali mengenal Quarto. Template dan contoh yang disajikan diharapkan dapat menjadi referensi dalam mengembangkan berbagai kebutuhan dokumentasi akademik, laporan penelitian, modul pembelajaran, buku elektronik, maupun publikasi berbasis data.
+Dalam penyusunannya, eBook ini memanfaatkan Quarto sebagai salah satu perangkat untuk membuat dan menerbitkan dokumen secara terstruktur. Dengan demikian, materi pembelajaran dapat disajikan secara sistematis, menarik, dan mudah diakses dalam berbagai format digital. 
 
 Saya berharap eBook ini dapat memberikan manfaat nyata dalam mendukung peningkatan literasi digital, produktivitas akademik, dan penerapan praktik penulisan ilmiah yang modern. Lebih dari sekadar panduan teknis, eBook ini diharapkan dapat mendorong pembaca untuk mengeksplorasi berbagai kemampuan Quarto dan mengembangkan template sesuai dengan kebutuhan masing-masing.
 
@@ -22,16 +18,15 @@ Saya menyadari bahwa eBook ini masih memiliki ruang untuk penyempurnaan. Oleh ka
 
 Akhir kata, semoga eBook ini dapat menjadi referensi yang bermanfaat dan memberikan kontribusi positif bagi dunia pendidikan, penelitian, dan pengembangan ilmu pengetahuan.
 
-**Bakti Siregar, M.Sc.**  
+**Nasywa Zakkiyah Tafsir**  
 Penulis
 
 
 ## Penulis 
 
-![Foto Bakti Siregar, M.Sc.](images/author/Bakti.png){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
+![Foto Nasywa Zakkiyah Tafsir](images/author/fotonasywa.jpeg){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Bakti Siregar, M.Sc., CDS](https://www.linkedin.com/in/dsciencelabs/)** bekerja sebagai Dosen di Prodi Sains Data Institut Teknologi Sains Bandung. Beliau adalah meraih gelar Magister-nya dari Departemen Matematika Terapan (Applied Mathematics) National Sun Yat Sen University, Taiwan. Selain mengajar beliau juga pernah bekerja sebagai **Data Scientist Freelance** di perusahaan-perusahaan ternama seperti [JNE](https://www.jne.co.id/id/beranda), [Samora Group](https://www.samoragroup.co.id/home/en), [Pertamina](https://www.pertamina.com/), dan saat ini masih aktif sebagai **Data Scientist Freelance** di [PT. Green City Traffic](PT. Green City Traffic). Beliau memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) Big Data Analytics, Machine Learning, Optimisasi, dan Analisis Time Series di bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga sudah terbiasa dalam mengaplikasikan sistem basis data MySQL/NoSQL untuk manajemen data, serta mahir dalam menggunakan tools Big Data seperti Spark dan Hadoop. Beberapa project beliau dapat dilihat di link berikut: [Rpubs](https://rpubs.com/dsciencelabs), [Github](https://github.com/dsciencelabs), [Website](https://dsciencelabs.github.io/web/index.html), dan [Kaggle](https://www.kaggle.com/baktisiregar/code). 
-
+**[Nasywa Zakkiyah Tafsir](https://www.linkedin.com/in/dsciencelabs/)** merupakan mahasiswa semester 1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB). Berasal dari Riau dan merupakan alumni MAN 3 Pekanbaru, ia kini tengah fokus membangun fondasi pemahaman di bidang statistika serta pemrograman dasar. Saat ini, ia mulai mempelajari dan membiasakan diri mengoperasikan beberapa tools awal untuk pengolahan data, seperti R, Python, dan Jupyter Notebook. Melalui tulisan ini, ia mendokumentasikan catatan pembelajarannya sekaligus melatih kemampuan analisis dan penyajian data.
 
 ## Ucapan Terima Kasih 
 
@@ -46,6 +41,6 @@ Saya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan mem
 
 ## Masukan & Saran 
 
-Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
+Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Introduction to Statistics ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
 
 **Email:** dsciencelabs@outlook.com

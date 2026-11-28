@@ -1,25 +1,28 @@
 % Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
 \PassOptionsToPackage{unicode}{hyperref}
 \PassOptionsToPackage{hyphens}{url}
 %
 \documentclass[
+  indonesian,
   letterpaper,
 ]{book}
-
+\usepackage{xcolor}
 \usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
-  \usepackage{unicode-math}
+  \usepackage{unicode-math} % this also loads fontspec
   \defaultfontfeatures{Scale=MatchLowercase}
   \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
 \fi
 \usepackage{lmodern}
-\ifPDFTeX\else  
-    % xetex/luatex font selection
+\ifPDFTeX\else
+  % xetex/luatex font selection
 \fi
 % Use upquote if available, for straight quotes in verbatim environments
 \IfFileExists{upquote.sty}{\usepackage{upquote}}{}
@@ -37,9 +40,6 @@
 }{% if KOMA class
   \KOMAoptions{parskip=half}}
 \makeatother
-\usepackage{xcolor}
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\setcounter{secnumdepth}{5}
 % Make \paragraph and \subparagraph free-standing
 \makeatletter
 \ifx\paragraph\undefined\else
@@ -65,8 +65,8 @@
 \makeatother
 
 
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
 \usepackage{calc} % for calculating minipage widths
 % Correct order of tables after \paragraph or \subparagraph
 \usepackage{etoolbox}
@@ -91,6 +91,8 @@
 % Set default figure placement to htbp
 \def\fps@figure{htbp}
 \makeatother
+
+
 % definitions for citeproc citations
 \NewDocumentCommand\citeproctext{}{}
 \NewDocumentCommand\citeproc{mm}{%
@@ -125,6 +127,26 @@
 \newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
 \newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
 
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off,provide=*]{babel}
+\else
+\usepackage[bidi=default,shorthands=off,provide=*]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
 \usepackage{booktabs}
 \usepackage{lscape}
 \usepackage{float}
@@ -135,7 +157,7 @@
     \newgeometry{margin=0pt}
     \thispagestyle{empty}
     \centering
-    \includegraphics[height=\paperheight,keepaspectratio]{images/Cover.png}
+    \includegraphics[height=\paperheight,keepaspectratio]{images/Poster}
   \end{titlepage}
   \restoregeometry
 }
@@ -157,9 +179,9 @@
   \newcommand\listfigurename{Daftar Gambar}
 \fi
 \ifdefined\listtablename
-  \renewcommand*\listtablename{Daftar Tabel}
+  \renewcommand*\listtablename{Daftar }
 \else
-  \newcommand\listtablename{Daftar Tabel}
+  \newcommand\listtablename{Daftar }
 \fi
 \ifdefined\figurename
   \renewcommand*\figurename{Gambar}
@@ -167,9 +189,9 @@
   \newcommand\figurename{Gambar}
 \fi
 \ifdefined\tablename
-  \renewcommand*\tablename{Tabel}
+  \renewcommand*\tablename{}
 \else
-  \newcommand\tablename{Tabel}
+  \newcommand\tablename{}
 \fi
 }
 \@ifpackageloaded{float}{}{\usepackage{float}}
@@ -184,32 +206,24 @@
 \@ifpackageloaded{caption}{}{\usepackage{caption}}
 \@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
 \makeatother
-
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{indonesian}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
 \usepackage{bookmark}
-
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same} % disable monospaced font for URLs
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
 \hypersetup{
-  pdftitle={Quarto Template},
-  pdfauthor={Bakti Siregar, M.Sc.},
+  pdftitle={Introduction to Statistics},
+  pdfauthor={Nasywa Zakkiyah Tafsir},
   pdflang={id},
   hidelinks,
   pdfcreator={LaTeX via pandoc}}
 
 
-\title{Quarto Template}
-\author{Bakti Siregar, M.Sc.}
-\date{2026-11-23}
-
+\title{Introduction to Statistics}
+\author{Nasywa Zakkiyah Tafsir}
+\date{2026-11-26}
 \begin{document}
 \frontmatter
 \maketitle
@@ -229,7 +243,7 @@
 \markboth{Kata Pengantar}{Kata Pengantar}
 
 Dengan mengucap syukur kepada Tuhan Yang Maha Esa, saya sangat senang
-dapat mempersembahkan eBook \textbf{``Quarto Template''} kepada para
+dapat mempersembahkan eBook \textbf{``Introduction to Statistics''} kepada para
 pembaca dan pengguna. eBook ini disusun sebagai panduan praktis untuk
 membantu mahasiswa, dosen, peneliti, serta praktisi dalam memanfaatkan
 Quarto sebagai salah satu perangkat untuk menyusun, mengelola, dan
@@ -245,8 +259,7 @@ Word, serta format publikasi lainnya.
 
 Contoh sitasi: tuliskan \texttt{{[}@xie2015{]}} untuk merujuk entri
 \texttt{xie2015} di \texttt{references/book.bib}. Pada hasil render,
-sitasinya tampil seperti ini
-\hyperref[ref-xie2015]{\citeproc{ref-xie2015}{{[}1{]}}}.
+sitasinya tampil seperti ini \citeproc{ref-xie2015}{{[}1{]}}.
 
 Melalui eBook ini, pembaca akan diperkenalkan pada penggunaan template
 Quarto, mulai dari pengenalan struktur proyek, pengaturan konfigurasi,
@@ -276,7 +289,7 @@ Akhir kata, semoga eBook ini dapat menjadi referensi yang bermanfaat dan
 memberikan kontribusi positif bagi dunia pendidikan, penelitian, dan
 pengembangan ilmu pengetahuan.
 
-\textbf{Bakti Siregar, M.Sc.}\\
+\textbf{Nasywa Zakkiyah Tafsir}\\
 Penulis
 
 \section*{Penulis}\label{penulis}
@@ -286,36 +299,15 @@ Penulis
 
 \begin{figure}[H]
 
-{\centering \includegraphics[width=1.5in,height=\textheight,keepaspectratio]{images/author/Bakti.png}
+{\centering \includegraphics[width=1.5in,height=\textheight,keepaspectratio]{}
 
 }
 
-\caption{Foto Bakti Siregar, M.Sc.}
+\caption{Foto Nasywa Zakkiyah Tafsir}
 
 \end{figure}%
 
-\textbf{\href{https://www.linkedin.com/in/dsciencelabs/}{Bakti Siregar,
-M.Sc., CDS}} bekerja sebagai Dosen di Prodi Sains Data Institut
-Teknologi Sains Bandung. Beliau adalah meraih gelar Magister-nya dari
-Departemen Matematika Terapan (Applied Mathematics) National Sun Yat Sen
-University, Taiwan. Selain mengajar beliau juga pernah bekerja sebagai
-\textbf{Data Scientist Freelance} di perusahaan-perusahaan ternama
-seperti \href{https://www.jne.co.id/id/beranda}{JNE},
-\href{https://www.samoragroup.co.id/home/en}{Samora Group},
-\href{https://www.pertamina.com/}{Pertamina}, dan saat ini masih aktif
-sebagai \textbf{Data Scientist Freelance} di
-\href{PT.\%20Green\%20City\%20Traffic}{PT. Green City Traffic}. Beliau
-memiliki antusiasme khusus dalam mengerjakan proyek (mengajar) Big Data
-Analytics, Machine Learning, Optimisasi, dan Analisis Time Series di
-bidang keuangan dan investasi. Keahlian utama yang dimilikinya adalah
-bahasa pemrograman Statistik seperti R Studio dan Python. Beliau juga
-sudah terbiasa dalam mengaplikasikan sistem basis data MySQL/NoSQL untuk
-manajemen data, serta mahir dalam menggunakan tools Big Data seperti
-Spark dan Hadoop. Beberapa project beliau dapat dilihat di link berikut:
-\href{https://rpubs.com/dsciencelabs}{Rpubs},
-\href{https://github.com/dsciencelabs}{Github},
-\href{https://dsciencelabs.github.io/web/index.html}{Website}, dan
-\href{https://www.kaggle.com/baktisiregar/code}{Kaggle}.
+\textbf{\href{https://www.linkedin.com/in/dsciencelabs/}{Nasywa Zakkiyah Tafsir}} merupakan mahasiswa semester 1 Program Studi Sains Data di Institut Teknologi Sains Bandung (ITSB). Berasal dari Riau dan merupakan alumni MAN 3 Pekanbaru, ia kini tengah fokus membangun fondasi pemahaman di bidang statistika serta pemrograman dasar. Saat ini, ia mulai mempelajari dan membiasakan diri mengoperasikan beberapa tools awal untuk pengolahan data, seperti R, Python, dan Jupyter Notebook. Melalui tulisan ini, ia mendokumentasikan catatan pembelajarannya sekaligus melatih kemampuan analisis dan penyajian data.
 
 \section*{Ucapan Terima Kasih}\label{ucapan-terima-kasih}
 \addcontentsline{toc}{section}{Ucapan Terima Kasih}
@@ -351,7 +343,7 @@ semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
 \markright{Masukan \& Saran}
 
 Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk
-memperbaiki Ebook Quarto Template ini kedepannya. Bagi para
+memperbaiki Ebook Introduction to Statistics ini kedepannya. Bagi para
 pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan,
 dipersilahkan melalui kontak dibawah ini!
 
@@ -382,7 +374,7 @@ dipersilahkan melalui kontak dibawah ini!
 
 \markboth{Referensi}{Referensi}
 
-\phantomsection\label{refs}
+\protect\phantomsection\label{refs}
 \begin{CSLReferences}{0}{0}
 \bibitem[\citeproctext]{ref-xie2015}
 \CSLLeftMargin{{[}1{]} }%
