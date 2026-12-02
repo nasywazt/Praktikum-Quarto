@@ -14,7 +14,7 @@ ebook-template-quarto/
 ├── chapters/
 │   ├── bab-1.qmd
 │   ├── bab-2.qmd
-│   └── bab-3.qmd
+│   └── bab-11.qmd
 ├── references/
 │   ├── book.bib
 │   ├── packages.bib
@@ -194,7 +194,7 @@ book:
     - index.qmd
     - chapters/bab-1.qmd
     - chapters/bab-2.qmd
-    - chapters/bab-3.qmd
+    - chapters/bab-11.qmd
     - chapters/bab-4.qmd
     - references/referensi.qmd
 ```
