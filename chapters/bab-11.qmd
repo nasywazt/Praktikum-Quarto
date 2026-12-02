@@ -211,6 +211,7 @@ Tim produk menguji desain halaman checkout baru. Pengguna diacak ke desain lama 
 
 
 ```{r}
+library(knitr)
 set.seed(114)
 desain_A <- round(rnorm(28, mean = 74, sd = 14), 1)
 desain_B <- round(rnorm(32, mean = 65, sd = 11), 1)
