@@ -1,3 +1,123 @@
-# Bab3
+# Uji z dan Uji t
 
-## Praktikum
+## Memilih Uji yang Tepat
+
+### Pertanyaan Kunci
+
+| Pertanyaan | Pilihan |
+|:-----------|:--------|
+| 1. Berapa kelompok/pengukuran yang dibandingkan? | Satu kelompok vs angka acuan; dua kelompok |
+| 2. Jika dua, apakah datanya berpasangan? | Unit yang sama diukur dua kali (atau dipasangkan) vs unit berbeda |
+| 3. Apakah $\sigma$ populasi diketahui? | Ya (atau $n$ sangat besar) $\to$ $z$; tidak $\to$ $t$ |
+
+### Tabel Ringkas
+
+| Desain | $\sigma$ diketahui | $\sigma$ tidak diketahui | Fungsi R |
+|:-------|:-------------------|:-------------------------|:---------|
+| Satu sampel vs $\mu_0$ | Uji $z$ satu sampel | Uji $t$ satu sampel ($df = n - 1$) | `t.test(x, mu = mu0)` |
+| Dua sampel independen | Uji $z$ dua sampel | Uji $t$ independen (Welch atau pooled) | `t.test(x, y)` |
+| Dua pengukuran berpasangan | (jarang) | Uji $t$ berpasangan ($df = n - 1$ pasangan) | `t.test(x, y, paired = TRUE)` |
+
+**Dalam praktik, uji t adalah pilihan bawaan**. Uji z dipakai bila σ benar-benar diketahui dari proses yang stabil (misalnya spesifikasi mesin) atau bila sampel sangat besar sehingga s ≈ σ dan distribusi t praktis sama dengan normal.
+
+## Uji z
+
+### Uji z Satu Sampel (Ringkasan)
+
+$$z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$$
+
+
+```{r}
+uji_z1 <- function(x, mu0, sigma, arah = c("dua", "kanan", "kiri")) {
+arah <- match.arg(arah)
+z <- (mean(x) - mu0) / (sigma / sqrt(length(x)))
+p <- switch(arah, dua = 2 * pnorm(-abs(z)), kanan = 1 - pnorm(z), kiri = pnorm(z))
+c(x_bar = mean(x), z = z, p_value = p)
+}
+set.seed(111)
+berat <- round(rnorm(36, 247.8, 6), 1) # kemasan kopi; sigma mesin = 6 g
+round(uji_z1(berat, mu0 = 250, sigma = 6), 4)
+```
+
+### Uji z Dua Sampel
+
+Membandingkan mean dua populasi independen bila σ1 dan σ2 diketahui (atau kedua sampel besar,
+sehingga s1, s2 dapat dipakai sebagai pengganti):
+
+$$z = \frac{(\bar{x}_1 - \bar{x}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}$$
+
+Biasanya $(\mu_1 - \mu_2)_0 = 0$ ("tidak ada perbedaan").
+
+**Contoh**: Sebuah *e-commerce* membandingkan rata-rata nilai belanja per transaksi di Bandung dan Surabaya. Karena sampel sangat besar, simpangan baku sampel dipakai sebagai σ.
+
+
+```{r}
+uji_z2 <- function(x1, x2, sigma1 = sd(x1), sigma2 = sd(x2), selisih0 = 0, conf = 0.95) {
+se <- sqrt(sigma1^2 / length(x1) + sigma2^2 / length(x2))
+d <- mean(x1) - mean(x2)
+z <- (d - selisih0) / se
+ci <- d + c(-1, 1) * qnorm(1 - (1 - conf) / 2) * se
+c(selisih = d, SE = se, z = z, p_value = 2 * pnorm(-abs(z)), CI_bawah = ci[1], CI_atas = ci[2])
+}
+set.seed(112)
+bandung <- round(rlnorm(420, log(185000), 0.5), -2)
+surabaya <- round(rlnorm(380, log(172000), 0.5), -2)
+c(Mean_Bandung = mean(bandung), Mean_Surabaya = mean(surabaya))
+```
+
+
+```{r}
+round(uji_z2(bandung, surabaya), 4)
+```
+
+**Kesimpulan**: selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p- value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin ̄x1 − ̄x2 mendekati normal karena kedua sampel besar.
+
+## Distribusi t dan Asumsinya
+
+Ketika $\sigma$ diganti dengan $s$, statistik $\dfrac{\bar{x} - \mu}{s/\sqrt{n}}$ tidak lagi berdistribusi normal baku, melainkan distribusi $t$ dengan derajat bebas $df$. Distribusi $t$ berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir $\sigma$.
+
+
+```{r}
+df_list <- c(2, 5, 10, 30, 100)
+data.frame(df = df_list, 
+t_kritis_dua_arah_5pct = round(qt(0.975, df_list), 3),
+P_T_lebih_dari_1.96 = round(2 * pt(-1.96, df_list), 4))
+```
+
+Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya df = 5), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.
+
+### Asumsi Uji t
+
+| Asumsi | Arti | Cara memeriksa |
+|:-------|:-----|:---------------|
+| Sampel acak / independen | Observasi tidak saling memengaruhi | Desain pengumpulan data (Pertemuan 3) |
+| Normalitas | Populasi (atau selisih, untuk uji berpasangan) kira-kira normal | Histogram, *boxplot*, *QQ-plot* |
+| Kesamaan varians (hanya uji *pooled*) | $\sigma_1^2 = \sigma_2^2$ | Rasio SD; lebih aman pakai *Welch* |
+
+**Seberapa penting normalitas**? Uji t cukup tahan (robust) terhadap penyimpangan normalitas berkat CLT:
+
+| Ukuran sampel | Syarat praktis |
+|:--------------|:---------------|
+| $n < 15$ | Data harus kira-kira normal, tanpa *outlier* |
+| $15 \leq n < 40$ | Boleh sedikit menceng, tanpa *outlier* ekstrem |
+| $n \geq 40$ | Umumnya aman meskipun data menceng |
+
+### QQ-Plot: Memeriksa Normalitas Secara Visual
+
+QQ-plot membandingkan kuantil data dengan kuantil distribusi normal. Jika data normal, titik- titik mengikuti garis lurus.
+
+
+```{r}
+set.seed(113)
+contoh_normal <- rnorm(30, 50, 10)
+contoh_menceng <- rexp(30, 0.1)
+contoh_outlier <- c(rnorm(29, 50, 5), 95)
+par(mfrow = c(1, 3))
+for (d in list(list(contoh_normal, "Normal"), list(contoh_menceng, "Menjulur kanan"),
+
+list(contoh_outlier, "Ada outlier"))) {
+qqnorm(d[[1]], main = d[[2]], pch = 16, col = "#4C72B0")
+qqline(d[[1]], col = "firebrick", lwd = 2)
+}
+```
+
