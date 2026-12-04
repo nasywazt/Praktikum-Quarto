@@ -27,8 +27,8 @@ book:
         aria-label: Pratinjau EPUB
   chapters:
     - index.qmd
-    - chapters/bab-1.qmd
-    - chapters/bab-2.qmd
+    - chapters/bab-9.qmd
+    - chapters/bab-10.qmd
     - chapters/bab-11.qmd
     - references/referensi.qmd
 

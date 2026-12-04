@@ -20,6 +20,8 @@
 
 **Dalam praktik, uji t adalah pilihan bawaan**. Uji z dipakai bila σ benar-benar diketahui dari proses yang stabil (misalnya spesifikasi mesin) atau bila sampel sangat besar sehingga s ≈ σ dan distribusi t praktis sama dengan normal.
 
+**Interpretasi ->** Jadi pilihan uji itu ditentukan oleh desain datanya, bukan oleh angkanya. Dan di dunia nyata σ hampir nggak pernah diketahui, jadi t itu pilihan bawaan. z cuma dipakai kalau σ memang pasti atau sampelnya besar banget.
+
 ## Uji z
 
 ### Uji z Satu Sampel (Ringkasan)
@@ -72,6 +74,8 @@ round(uji_z2(bandung, surabaya), 4)
 
 **Kesimpulan**: selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p- value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin ̄x1 − ̄x2 mendekati normal karena kedua sampel besar.
 
+**Interpretasi ->** z dan t sama-sama mengukur seberapa jauh selisih dari nol dalam satuan SE. z dipakai kalau σ diketahui atau sampel sangat besar. Di contoh Bandung vs Surabaya, CI selisihnya memuat nol, itu sebabnya p = 0,179 dan kita gagal menolak H₀.
+
 ## Distribusi t dan Asumsinya
 
 Ketika $\sigma$ diganti dengan $s$, statistik $\dfrac{\bar{x} - \mu}{s/\sqrt{n}}$ tidak lagi berdistribusi normal baku, melainkan distribusi $t$ dengan derajat bebas $df$. Distribusi $t$ berekor lebih tebal untuk mengakomodasi ketidakpastian tambahan dari menaksir $\sigma$.
@@ -85,6 +89,8 @@ P_T_lebih_dari_1.96 = round(2 * pt(-1.96, df_list), 4))
 ```
 
 Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya df = 5), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.
+
+**Interpretasi ->** Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.
 
 ### Asumsi Uji t
 

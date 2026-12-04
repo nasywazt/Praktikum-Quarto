@@ -12,8 +12,8 @@ ebook-template-quarto/
 │   ├── style.css
 │   └── preamble.tex
 ├── chapters/
-│   ├── bab-1.qmd
-│   ├── bab-2.qmd
+│   ├── bab-9.qmd
+│   ├── bab-10.qmd
 │   └── bab-11.qmd
 ├── references/
 │   ├── book.bib
@@ -192,8 +192,8 @@ Contoh:
 book:
   chapters:
     - index.qmd
-    - chapters/bab-1.qmd
-    - chapters/bab-2.qmd
+    - chapters/bab-9.qmd
+    - chapters/bab-10.qmd
     - chapters/bab-11.qmd
     - chapters/bab-4.qmd
     - references/referensi.qmd
@@ -210,7 +210,7 @@ Simpan gambar di folder `images/` atau subfolder yang sesuai. Gunakan path relat
 Contoh:
 
 ```markdown
-![Contoh ilustrasi](images/chapters/bab-1/ilustrasi.png)
+![Contoh ilustrasi](images/chapters/bab-9/ilustrasi.png)
 ```
 
 ### Sitasi
