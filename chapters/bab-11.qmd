@@ -178,7 +178,6 @@ p_value = round(1 - pt(t_hit, df_t), 4))
 
 ### Langkah 4: Dengan t.test()
 
-
 ```{r}
 t.test(tiket, mu = 24, alternative = "greater")
 ```
@@ -193,6 +192,8 @@ round(t.test(tiket)$conf.int, 2)
 ### Langkah 5: Kesimpulan
 
 t(17) = 2.36, p = 0.0152. Pada taraf 5%, terdapat bukti yang cukup bahwa rata-rata waktu penyelesaian tiket **melebihi target 24 jam**. Taksiran rata-ratanya 25.7 jam (CI 95%: 24.2–27.3 jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.
+
+**Interpretasi ->** Untuk uji t satu sampel, uji satu arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata, gunakan CI dua sisi.
 
 ## Uji t Dua Sampel Independen
 
@@ -284,6 +285,7 @@ round(cohen_d(desain_A, desain_B), 3)
 
 **Kesimpulan**: Terdapat perbedaan yang signifikan antara kedua desain, Welch t(45.8) = 2.24, p = 0.03. Desain baru rata-rata 7.7 detik lebih cepat (CI 95%: 0.8–14.6 detik), dengan besar efek d = 0.6 (sedang).
 
+
 ### Mengapa Welch Lebih Aman? Simulasi
 
 Kita simulasikan situasi H0 benar (mean sama) tetapi varians berbeda jauh, dengan kelompok kecil bervarians besar.
@@ -301,6 +303,8 @@ round(rowMeans(sim_tipe1), 3) # seharusnya sekitar 0.05
 ```
 
 Uji *pooled* menolak H0 yang benar jauh lebih sering dari 5%, sedangkan Welch tetap mendekati 5%.
+
+**Interpretasi ->** Pakai Welch aja sebagai bawaan. Di simulasi, pooled salah menolak H₀ sampai 25,5%, sedangkan Welch tetap 5,2%. Cohen's d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.
 
 ## Uji t Berpasangan
 
@@ -393,6 +397,8 @@ round(c(SD_skor_sebelum = sd(pelatihan$sebelum), SD_selisih = sd(pelatihan$selis
 Karyawan sangat berbeda kemampuan awalnya (SD skor sekitar 11 poin), tetapi kenaikan tiap orang relatif **konsisten** (SD selisih hanya sekitar 1.8). Analisis berpasangan **menghilangkan variasi antarindividu** dan hanya melihat perubahan dalam diri setiap orang, sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak tidak signifikan.
 
 **Catatan desain**: tanpa **kelompok kontrol**, kenaikan skor tidak dapat sepenuhnya dikaitkan dengan pelatihan – bisa karena efek latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.
+
+**Interpretasi ->** Intinya uji satu sampel terhadap selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t = 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya konsisten.
 
 ## Menafsirkan dan Melaporkan Hasil
 
