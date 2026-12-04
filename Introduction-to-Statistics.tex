@@ -12546,6 +12546,10 @@ bahwa rata-rata waktu penyelesaian tiket \textbf{melebihi target 24
 jam}. Taksiran rata-ratanya 25.7 jam (CI 95\%: 24.2--27.3 jam), sehingga
 kelebihannya kemungkinan antara 0.2 dan 3.3 jam.
 
+\textbf{Interpretasi -\textgreater{}} Untuk uji t satu sampel, uji satu
+arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata,
+gunakan CI dua sisi.
+
 \section{Uji t Dua Sampel Independen}\label{uji-t-dua-sampel-independen}
 
 Dipakai untuk membandingkan mean \textbf{dua kelompok berbeda} yang
@@ -12762,6 +12766,10 @@ Pooled  Welch
 Uji \emph{pooled} menolak H0 yang benar jauh lebih sering dari 5\%,
 sedangkan Welch tetap mendekati 5\%.
 
+\textbf{Interpretasi -\textgreater{}} Pakai Welch aja sebagai bawaan. Di
+simulasi, pooled salah menolak H₀ sampai 25,5\%, sedangkan Welch tetap
+5,2\%. Cohen's d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.
+
 \section{Uji t Berpasangan}\label{uji-t-berpasangan}
 
 Data \textbf{berpasangan} muncul ketika setiap nilai di satu kelompok
@@ -12942,6 +12950,12 @@ tidak signifikan.
 tidak dapat sepenuhnya dikaitkan dengan pelatihan -- bisa karena efek
 latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan
 selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.
+
+\textbf{Interpretasi -\textgreater{}} Intinya uji satu sampel terhadap
+selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t
+= 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya
+perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya
+konsisten.
 
 \section{Menafsirkan dan Melaporkan
 Hasil}\label{menafsirkan-dan-melaporkan-hasil}

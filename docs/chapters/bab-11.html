@@ -649,6 +649,7 @@ attr(,"conf.level")
 <section id="langkah-5-kesimpulan" class="level3" data-number="8.4.4">
 <h3 data-number="8.4.4" class="anchored" data-anchor-id="langkah-5-kesimpulan"><span class="header-section-number">8.4.4</span> Langkah 5: Kesimpulan</h3>
 <p>t(17) = 2.36, p = 0.0152. Pada taraf 5%, terdapat bukti yang cukup bahwa rata-rata waktu penyelesaian tiket <strong>melebihi target 24 jam</strong>. Taksiran rata-ratanya 25.7 jam (CI 95%: 24.2–27.3 jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.</p>
+<p><strong>Interpretasi -&gt;</strong> Untuk uji t satu sampel, uji satu arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata, gunakan CI dua sisi.</p>
 </section>
 </section>
 <section id="uji-t-dua-sampel-independen" class="level2" data-number="8.5">
@@ -849,6 +850,7 @@ mean of x mean of y
 </div>
 </div>
 <p>Uji <em>pooled</em> menolak H0 yang benar jauh lebih sering dari 5%, sedangkan Welch tetap mendekati 5%.</p>
+<p><strong>Interpretasi -&gt;</strong> Pakai Welch aja sebagai bawaan. Di simulasi, pooled salah menolak H₀ sampai 25,5%, sedangkan Welch tetap 5,2%. Cohen’s d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.</p>
 </section>
 </section>
 <section id="uji-t-berpasangan" class="level2" data-number="8.6">
@@ -986,6 +988,7 @@ mean difference
 </div>
 <p>Karyawan sangat berbeda kemampuan awalnya (SD skor sekitar 11 poin), tetapi kenaikan tiap orang relatif <strong>konsisten</strong> (SD selisih hanya sekitar 1.8). Analisis berpasangan <strong>menghilangkan variasi antarindividu</strong> dan hanya melihat perubahan dalam diri setiap orang, sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak tidak signifikan.</p>
 <p><strong>Catatan desain</strong>: tanpa <strong>kelompok kontrol</strong>, kenaikan skor tidak dapat sepenuhnya dikaitkan dengan pelatihan – bisa karena efek latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.</p>
+<p><strong>Interpretasi -&gt;</strong> Intinya uji satu sampel terhadap selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t = 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya konsisten.</p>
 </section>
 </section>
 <section id="menafsirkan-dan-melaporkan-hasil" class="level2" data-number="8.7">
