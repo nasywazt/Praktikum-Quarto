@@ -13,7 +13,7 @@ book:
   date: today
   description: "Deskripsi singkat tentang buku"
   cover-image: poster.png
-  repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+  repo-url: https://github.com/nasywazt/Praktikum-Quarto.git
   repo-actions: [edit, issue]
   sidebar:
     tools:
