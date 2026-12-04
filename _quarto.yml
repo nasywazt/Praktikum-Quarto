@@ -66,7 +66,7 @@ format:
     number-sections: true
     toc: true
   epub:
-    cover-image: 
+    cover-image: poster.png
 
 execute:
   freeze: auto
