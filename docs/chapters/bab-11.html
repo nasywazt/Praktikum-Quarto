@@ -484,7 +484,6 @@ window.Quarto = {
 </div>
 </div>
 <p>Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya df = 5), peluang kesalahan Tipe I sebenarnya bukan 5% melainkan sekitar 10.7%.</p>
-<p><strong>Interpretasi -&gt;</strong> Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.</p>
 <section id="asumsi-uji-t" class="level3" data-number="8.3.1">
 <h3 data-number="8.3.1" class="anchored" data-anchor-id="asumsi-uji-t"><span class="header-section-number">8.3.1</span> Asumsi Uji t</h3>
 <table class="caption-top table">
@@ -569,6 +568,7 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pola <strong>melengkung</strong> menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.</p>
+<p><strong>Interpretasi -&gt;</strong> Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.</p>
 </section>
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="8.4">
@@ -1062,6 +1062,7 @@ attr(,"conf.level")
 <h3 data-number="8.7.2" class="anchored" data-anchor-id="format-pelaporan"><span class="header-section-number">8.7.2</span> Format Pelaporan</h3>
 <p>Sebuah laporan hasil uji yang lengkap memuat: <strong>uji yang dipakai, statistik uji dengan df, p-value, besar efek dengan selang kepercayaan, dan kesimpulan dalam konteks</strong>. Contoh:</p>
 <p>“Uji t Welch menunjukkan waktu <em>checkout</em> desain baru (M = 65.8 detik, SD = 10.2) lebih cepat daripada desain lama (M = 73.5, SD = 15.4), t(45.8) = 2.24, p = 0.03, selisih 7.7 detik (CI 95%: 0.8–14.6), d = 0.6.”</p>
+<p><strong>Interpretasi -&gt;</strong> Output t.test() isinya t, df, p, CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih, CI, besar efek, dan kesimpulan dalam konteks.</p>
 </section>
 </section>
 <section id="studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik" class="level2" data-number="8.8">

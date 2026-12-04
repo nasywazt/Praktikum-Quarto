@@ -12354,9 +12354,6 @@ dari menaksir \(\sigma\).
 Jika kita keliru memakai 1,96 untuk sampel kecil (misalnya df = 5),
 peluang kesalahan Tipe I sebenarnya bukan 5\% melainkan sekitar 10.7\%.
 
-\textbf{Interpretasi -\textgreater{}} Asumsi normalitas makin penting
-kalau n kecil, dan QQ-plot dipakai untuk mengecek.
-
 \subsection{Asumsi Uji t}\label{asumsi-uji-t}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -12435,6 +12432,9 @@ Jika data normal, titik- titik mengikuti garis lurus.
 
 Pola \textbf{melengkung} menandakan kemencengan; satu titik yang jauh
 dari garis menandakan outlier.
+
+\textbf{Interpretasi -\textgreater{}} Asumsi normalitas makin penting
+kalau n kecil, dan QQ-plot dipakai untuk mengecek.
 
 \section{Uji t Satu Sampel}\label{uji-t-satu-sampel}
 
@@ -13036,6 +13036,10 @@ dan kesimpulan dalam konteks}. Contoh:
 detik, SD = 10.2) lebih cepat daripada desain lama (M = 73.5, SD =
 15.4), t(45.8) = 2.24, p = 0.03, selisih 7.7 detik (CI 95\%: 0.8--14.6),
 d = 0.6.''
+
+\textbf{Interpretasi -\textgreater{}} Output t.test() isinya t, df, p,
+CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih,
+CI, besar efek, dan kesimpulan dalam konteks.
 
 \section{Studi Kasus Komprehensif: Evaluasi Program Pelatihan
 Analitik}\label{studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik}
