@@ -688,6 +688,8 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 
 11. **Membandingkan _post-test_ antarkelompok tanpa memperhitungkan skor awal** – gunakan gain atau metode yang mengendalikan skor awal.
 
+**Interpretasi** -> Sebelas kesalahan ini bisa dikelompokkan jadi tiga: salah pilih uji (berpasangan vs independen, z vs t, pooled vs Welch), salah baca atau lapor (lupa alternative, urutan x dan y tertukar, hanya melapor p-value), dan salah tarik kesimpulan (sebab-akibat dari kelompok yang tidak diacak, pre-post tanpa kontrol).
+
 ## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
