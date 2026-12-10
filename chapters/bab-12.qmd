@@ -79,7 +79,7 @@ var.test(mesin_A, mesin_B)
 
 **Kesimpulan**: varians mesin A sekitar 2.8 kali varians mesin B (p = 0.048). Pada taraf 5%, konsistensi kedua mesin berbeda secara signifikan; mesin B lebih konsisten.
 
-**Peringatan**: uji F untuk dua varians **sangat peka** terhadap penyimpangan normalitas. Untuk memilih antara uji t *pooled* dan Welch, jangan mengandalkan uji F – cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di **ANOVA**.
+> **Peringatan**: uji F untuk dua varians **sangat peka** terhadap penyimpangan normalitas. Untuk memilih antara uji t *pooled* dan Welch, jangan mengandalkan uji F – cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di **ANOVA**.
 
 <center>──────────────────────────────────────</center>
 
@@ -325,7 +325,7 @@ par(mar = c(5, 4, 4, 2) + 0.1)
 
 **Membaca hasil:** pasangan yang selang kepercayaannya tidak memuat nol (dan *p adj* $\leq 0{,}05$) berbeda secara signifikan. Pada data ini, pasangan yang berbeda signifikan: Diskusi-Ceramah, Proyek-Ceramah, Proyek-Diskusi – artinya ketiga metode berbeda satu sama lain, dengan metode Proyek tertinggi.
 
-**Urutan kerja yang benar:** ANOVA dahulu; jika $H_0$ ditolak, baru uji lanjut. Melakukan uji lanjut ketika ANOVA tidak signifikan – lalu melaporkan satu pasangan yang "signifikan" – adalah bentuk *p-hacking*.
+> **Urutan kerja yang benar:** ANOVA dahulu; jika $H_0$ ditolak, baru uji lanjut. Melakukan uji lanjut ketika ANOVA tidak signifikan – lalu melaporkan satu pasangan yang "signifikan" – adalah bentuk *p-hacking*.
 
 <center>──────────────────────────────────────</center>
 
@@ -617,7 +617,7 @@ qf(0.975, 12, 15) # F kritis atas = 2.96
 4. Asumsi: independensi, normalitas residual, dan kesamaan varians. Jika varians berbeda, gunakan *Welch* ANOVA atau transformasi.
 5. ANOVA signifikan hanya berarti "ada perbedaan di suatu tempat": lanjutkan dengan *Tukey HSD* dan laporkan $\eta^2$ serta selisih mean dengan CI.
 
-**Jembatan ke sesi berikutnya:** bagaimana jika ada dua faktor sekaligus – misalnya jenis suplemen dan dosis pada `ToothGrowth`? Pertemuan 13 membahas *Two-Way ANOVA*, termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf faktor lainnya.
+> **Jembatan ke sesi berikutnya:** bagaimana jika ada dua faktor sekaligus – misalnya jenis suplemen dan dosis pada `ToothGrowth`? Pertemuan 13 membahas *Two-Way ANOVA*, termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf faktor lainnya.
 
-<center>──────────────────────────────────────</center>
+
 

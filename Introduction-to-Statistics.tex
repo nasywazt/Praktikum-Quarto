@@ -12240,6 +12240,8 @@ oleh desain datanya, bukan oleh angkanya. Dan di dunia nyata σ hampir
 nggak pernah diketahui, jadi t itu pilihan bawaan. z cuma dipakai kalau
 σ memang pasti atau sampelnya besar banget.
 
+──────────────────────────────────────
+
 \section{Uji z}\label{uji-z}
 
 \subsection{Uji z Satu Sampel
@@ -12320,10 +12322,14 @@ saja muncul karena variasi sampling -- data nilai belanja sangat
 beragam. Meskipun data individu menjulur kanan, CLT menjamin ̄x1 − ̄x2
 mendekati normal karena kedua sampel besar.
 
+\begin{quote}
 \textbf{Interpretasi -\textgreater{}} z dan t sama-sama mengukur
 seberapa jauh selisih dari nol dalam satuan SE. z dipakai kalau σ
 diketahui atau sampel sangat besar. Di contoh Bandung vs Surabaya, CI
 selisihnya memuat nol, itu sebabnya p = 0,179 dan kita gagal menolak H₀.
+\end{quote}
+
+──────────────────────────────────────
 
 \section{Distribusi t dan Asumsinya}\label{distribusi-t-dan-asumsinya}
 
@@ -12433,8 +12439,12 @@ Jika data normal, titik- titik mengikuti garis lurus.
 Pola \textbf{melengkung} menandakan kemencengan; satu titik yang jauh
 dari garis menandakan outlier.
 
+\begin{quote}
 \textbf{Interpretasi -\textgreater{}} Asumsi normalitas makin penting
 kalau n kecil, dan QQ-plot dipakai untuk mengecek.
+\end{quote}
+
+──────────────────────────────────────
 
 \section{Uji t Satu Sampel}\label{uji-t-satu-sampel}
 
@@ -12546,9 +12556,13 @@ bahwa rata-rata waktu penyelesaian tiket \textbf{melebihi target 24
 jam}. Taksiran rata-ratanya 25.7 jam (CI 95\%: 24.2--27.3 jam), sehingga
 kelebihannya kemungkinan antara 0.2 dan 3.3 jam.
 
+\begin{quote}
 \textbf{Interpretasi -\textgreater{}} Untuk uji t satu sampel, uji satu
 arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata,
 gunakan CI dua sisi.
+\end{quote}
+
+──────────────────────────────────────
 
 \section{Uji t Dua Sampel Independen}\label{uji-t-dua-sampel-independen}
 
@@ -12766,9 +12780,13 @@ Pooled  Welch
 Uji \emph{pooled} menolak H0 yang benar jauh lebih sering dari 5\%,
 sedangkan Welch tetap mendekati 5\%.
 
+\begin{quote}
 \textbf{Interpretasi -\textgreater{}} Pakai Welch aja sebagai bawaan. Di
 simulasi, pooled salah menolak H₀ sampai 25,5\%, sedangkan Welch tetap
 5,2\%. Cohen's d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.
+\end{quote}
+
+──────────────────────────────────────
 
 \section{Uji t Berpasangan}\label{uji-t-berpasangan}
 
@@ -12946,16 +12964,20 @@ sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan
 antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak
 tidak signifikan.
 
+\begin{quote}
 \textbf{Catatan desain}: tanpa \textbf{kelompok kontrol}, kenaikan skor
 tidak dapat sepenuhnya dikaitkan dengan pelatihan -- bisa karena efek
 latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan
 selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.
+\end{quote}
 
 \textbf{Interpretasi -\textgreater{}} Intinya uji satu sampel terhadap
 selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t
 = 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya
 perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya
 konsisten.
+
+──────────────────────────────────────
 
 \section{Menafsirkan dan Melaporkan
 Hasil}\label{menafsirkan-dan-melaporkan-hasil}
@@ -13037,9 +13059,13 @@ detik, SD = 10.2) lebih cepat daripada desain lama (M = 73.5, SD =
 15.4), t(45.8) = 2.24, p = 0.03, selisih 7.7 detik (CI 95\%: 0.8--14.6),
 d = 0.6.''
 
+\begin{quote}
 \textbf{Interpretasi -\textgreater{}} Output t.test() isinya t, df, p,
 CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih,
 CI, besar efek, dan kesimpulan dalam konteks.
+\end{quote}
+
+──────────────────────────────────────
 
 \section{Studi Kasus Komprehensif: Evaluasi Program Pelatihan
 Analitik}\label{studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik}
@@ -13259,6 +13285,8 @@ luring dan daring mungkin berbeda dalam hal lain (motivasi, jabatan,
 jarak rumah) -- \emph{confounding} (Pertemuan 3). Kesimpulan
 sebab-akibat tentang format membutuhkan \textbf{pengacakan} peserta ke
 format pelatihan.
+
+──────────────────────────────────────
 
 \section{Latihan Mandiri}\label{latihan-mandiri-7}
 
@@ -13550,6 +13578,8 @@ tidak berpengaruh''. Apa kesalahannya?
 \end{Highlighting}
 \end{Shaded}
 
+──────────────────────────────────────
+
 \section{Kesalahan Umum dalam Uji z dan Uji
 t}\label{kesalahan-umum-dalam-uji-z-dan-uji-t}
 
@@ -13600,6 +13630,8 @@ vs t, pooled vs Welch), salah baca atau lapor (lupa alternative, urutan
 x dan y tertukar, hanya melapor p-value), dan salah tarik kesimpulan
 (sebab-akibat dari kelompok yang tidak diacak, pre-post tanpa kontrol).
 
+──────────────────────────────────────
+
 \section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-7}
 
@@ -13646,6 +13678,8 @@ kelompok \\
 \end{longtable}
 }
 
+──────────────────────────────────────
+
 \section{Glosarium Istilah}\label{glosarium-istilah-7}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -13691,6 +13725,8 @@ normalitas \\
 \end{longtable}
 }
 
+──────────────────────────────────────
+
 \section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-7}
 
 \begin{enumerate}
@@ -13726,26 +13762,6 @@ misalnya enam jenis pakan pada chickwts? Melakukan banyak uji t
 berpasangan menggelembungkan kesalahan Tipe I (ingat uji berganda).
 Pertemuan 12 memperkenalkan \textbf{uji F} dan \textbf{One-Way ANOVA}
 sebagai solusinya.
-
-\section{Referensi Pendukung}\label{referensi-pendukung-7}
-
-Materi ini merangkum topik uji z dan uji t untuk satu dan dua sampel
-(\emph{one-sample and two-sample tests}) yang umum dibahas pada buku
-teks pengantar statistika bisnis/data science. Mahasiswa disarankan
-melengkapi pemahaman dengan merujuk pada:
-
-• Modul/slide perkuliahan ``Introduction to Statistics (SDT-1102)'' --
-Pertemuan 11: Uji z dan Uji t.
-
-• Delacre, M., Lakens, D., \& Leys, C. (2017). Why Psychologists Should
-by Default Use Welch's t-test Instead of Student's t-test.
-\emph{International Review of Social Psychology}, 30(1), 92--101.
-
-• Cohen, J. (1988). \emph{Statistical Power Analysis for the Behavioral
-Sciences} (2nd ed.). Lawrence Erlbaum.
-
-• Dokumentasi resmi R: ?t.test, ?qt, ?qqnorm, ?sleep, ?ToothGrowth
-(dapat diakses lang- sung di R/RStudio).
 
 \bookmarksetup{startatroot}
 
@@ -13895,11 +13911,13 @@ ratio of variances
 = 0.048). Pada taraf 5\%, konsistensi kedua mesin berbeda secara
 signifikan; mesin B lebih konsisten.
 
+\begin{quote}
 \textbf{Peringatan}: uji F untuk dua varians \textbf{sangat peka}
 terhadap penyimpangan normalitas. Untuk memilih antara uji t
 \emph{pooled} dan Welch, jangan mengandalkan uji F -- cukup gunakan
 Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di
 \textbf{ANOVA}.
+\end{quote}
 
 ──────────────────────────────────────
 
@@ -14418,10 +14436,12 @@ data ini, pasangan yang berbeda signifikan: Diskusi-Ceramah,
 Proyek-Ceramah, Proyek-Diskusi -- artinya ketiga metode berbeda satu
 sama lain, dengan metode Proyek tertinggi.
 
+\begin{quote}
 \textbf{Urutan kerja yang benar:} ANOVA dahulu; jika \(H_0\) ditolak,
 baru uji lanjut. Melakukan uji lanjut ketika ANOVA tidak signifikan --
 lalu melaporkan satu pasangan yang ``signifikan'' -- adalah bentuk
 \emph{p-hacking}.
+\end{quote}
 
 ──────────────────────────────────────
 
@@ -15075,13 +15095,13 @@ I dalam sekumpulan uji \\
   selisih mean dengan CI.
 \end{enumerate}
 
+\begin{quote}
 \textbf{Jembatan ke sesi berikutnya:} bagaimana jika ada dua faktor
 sekaligus -- misalnya jenis suplemen dan dosis pada
 \texttt{ToothGrowth}? Pertemuan 13 membahas \emph{Two-Way ANOVA},
 termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf
 faktor lainnya.
-
-──────────────────────────────────────
+\end{quote}
 
 \bookmarksetup{startatroot}
 

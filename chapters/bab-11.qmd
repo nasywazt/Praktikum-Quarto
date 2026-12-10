@@ -22,6 +22,8 @@
 
 **Interpretasi ->** Jadi pilihan uji itu ditentukan oleh desain datanya, bukan oleh angkanya. Dan di dunia nyata σ hampir nggak pernah diketahui, jadi t itu pilihan bawaan. z cuma dipakai kalau σ memang pasti atau sampelnya besar banget.
 
+<center>──────────────────────────────────────</center>
+
 ## Uji z
 
 ### Uji z Satu Sampel (Ringkasan)
@@ -74,7 +76,9 @@ round(uji_z2(bandung, surabaya), 4)
 
 **Kesimpulan**: selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p- value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin ̄x1 − ̄x2 mendekati normal karena kedua sampel besar.
 
-**Interpretasi ->** z dan t sama-sama mengukur seberapa jauh selisih dari nol dalam satuan SE. z dipakai kalau σ diketahui atau sampel sangat besar. Di contoh Bandung vs Surabaya, CI selisihnya memuat nol, itu sebabnya p = 0,179 dan kita gagal menolak H₀.
+> **Interpretasi ->** z dan t sama-sama mengukur seberapa jauh selisih dari nol dalam satuan SE. z dipakai kalau σ diketahui atau sampel sangat besar. Di contoh Bandung vs Surabaya, CI selisihnya memuat nol, itu sebabnya p = 0,179 dan kita gagal menolak H₀.
+
+<center>──────────────────────────────────────</center>
 
 ## Distribusi t dan Asumsinya
 
@@ -133,7 +137,9 @@ par(mfrow = c(1, 1))
 
 Pola **melengkung** menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.
 
-**Interpretasi ->** Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.
+> **Interpretasi ->** Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.
+
+<center>──────────────────────────────────────</center>
 
 ## Uji t Satu Sampel
 
@@ -194,7 +200,9 @@ round(t.test(tiket)$conf.int, 2)
 
 t(17) = 2.36, p = 0.0152. Pada taraf 5%, terdapat bukti yang cukup bahwa rata-rata waktu penyelesaian tiket **melebihi target 24 jam**. Taksiran rata-ratanya 25.7 jam (CI 95%: 24.2–27.3 jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.
 
-**Interpretasi ->** Untuk uji t satu sampel, uji satu arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata, gunakan CI dua sisi.
+> **Interpretasi ->** Untuk uji t satu sampel, uji satu arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata, gunakan CI dua sisi.
+
+<center>──────────────────────────────────────</center>
 
 ## Uji t Dua Sampel Independen
 
@@ -305,7 +313,9 @@ round(rowMeans(sim_tipe1), 3) # seharusnya sekitar 0.05
 
 Uji *pooled* menolak H0 yang benar jauh lebih sering dari 5%, sedangkan Welch tetap mendekati 5%.
 
-**Interpretasi ->** Pakai Welch aja sebagai bawaan. Di simulasi, pooled salah menolak H₀ sampai 25,5%, sedangkan Welch tetap 5,2%. Cohen's d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.
+> **Interpretasi ->** Pakai Welch aja sebagai bawaan. Di simulasi, pooled salah menolak H₀ sampai 25,5%, sedangkan Welch tetap 5,2%. Cohen's d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.
+
+<center>──────────────────────────────────────</center>
 
 ## Uji t Berpasangan
 
@@ -397,9 +407,11 @@ round(c(SD_skor_sebelum = sd(pelatihan$sebelum), SD_selisih = sd(pelatihan$selis
 
 Karyawan sangat berbeda kemampuan awalnya (SD skor sekitar 11 poin), tetapi kenaikan tiap orang relatif **konsisten** (SD selisih hanya sekitar 1.8). Analisis berpasangan **menghilangkan variasi antarindividu** dan hanya melihat perubahan dalam diri setiap orang, sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak tidak signifikan.
 
-**Catatan desain**: tanpa **kelompok kontrol**, kenaikan skor tidak dapat sepenuhnya dikaitkan dengan pelatihan – bisa karena efek latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.
+> **Catatan desain**: tanpa **kelompok kontrol**, kenaikan skor tidak dapat sepenuhnya dikaitkan dengan pelatihan – bisa karena efek latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.
 
 **Interpretasi ->** Intinya uji satu sampel terhadap selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t = 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya konsisten.
+
+<center>──────────────────────────────────────</center>
 
 ## Menafsirkan dan Melaporkan Hasil
 
@@ -438,7 +450,9 @@ Sebuah laporan hasil uji yang lengkap memuat: **uji yang dipakai, statistik uji 
 
 “Uji t Welch menunjukkan waktu *checkout* desain baru (M = 65.8 detik, SD = 10.2) lebih cepat daripada desain lama (M = 73.5, SD = 15.4), t(45.8) = 2.24, p = 0.03, selisih 7.7 detik (CI 95%: 0.8–14.6), d = 0.6.”
 
-**Interpretasi ->** Output t.test() isinya t, df, p, CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih, CI, besar efek, dan kesimpulan dalam konteks.
+> **Interpretasi ->** Output t.test() isinya t, df, p, CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih, CI, besar efek, dan kesimpulan dalam konteks.
+
+<center>──────────────────────────────────────</center>
 
 ## Studi Kasus Komprehensif: Evaluasi Program Pelatihan Analitik
 
@@ -533,6 +547,8 @@ Karena skor awal peserta bervariasi. Membandingkan *post-test* saja mencampurkan
 4. **Apa keterbatasan kesimpulan Q3?** 
 
 Jika peserta **memilih sendiri** format pelatihannya, kelompok luring dan daring mungkin berbeda dalam hal lain (motivasi, jabatan, jarak rumah) – *confounding* (Pertemuan 3). Kesimpulan sebab-akibat tentang format membutuhkan **pengacakan** peserta ke format pelatihan.
+
+<center>──────────────────────────────────────</center>
 
 ## Latihan Mandiri
 
@@ -664,6 +680,8 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 # (3) Periksa juga urutan perlakuan (sebaiknya diacak/diseimbangkan untuk menghindari efek belajar).
 ```
 
+<center>──────────────────────────────────────</center>
+
 ## Kesalahan Umum dalam Uji z dan Uji t
 
 1. **Menganalisis data berpasangan sebagai independen**– kehilangan kepekaan besar; efek nyata tampak tidak signifikan.
@@ -690,6 +708,8 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 
 **Interpretasi** -> Sebelas kesalahan ini bisa dikelompokkan jadi tiga: salah pilih uji (berpasangan vs independen, z vs t, pooled vs Welch), salah baca atau lapor (lupa alternative, urutan x dan y tertukar, hanya melapor p-value), dan salah tarik kesimpulan (sebab-akibat dari kelompok yang tidak diacak, pre-post tanpa kontrol).
 
+<center>──────────────────────────────────────</center>
+
 ## Cheat Sheet: Fungsi R yang Digunakan
 
 | Fungsi | Kegunaan |
@@ -709,6 +729,8 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 | `reshape(df, direction = "wide")` | Menyusun data berpasangan menjadi dua kolom |
 | `matplot(t(df), type = "b")` | Grafik garis sebelum–sesudah per subjek |
 | `tapply(y, g, f)`, `aggregate()` | Ringkasan per kelompok |
+
+<center>──────────────────────────────────────</center>
 
 ## Glosarium Istilah
 
@@ -730,6 +752,8 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 | **Robust** | Tetap valid meskipun asumsi sedikit dilanggar |
 | **Gain Score** | Kenaikan skor: post-test dikurangi pre-test |
 
+<center>──────────────────────────────────────</center>
+
 ## Rangkuman dan Kesimpulan
 
 1. **Pilih uji dari desain data**: satu kelompok vs angka acuan (satu sampel), dua kelompok berbeda (independen), atau dua pengukuran pada unit yang sama (berpasangan).
@@ -745,16 +769,3 @@ t <- (45 - 40) / (sp * sqrt(1/12 + 1/15)) # 2.31 ; df = 25
 6. **Laporkan secara lengkap**: statistik uji, df, *p-value*, selisih dengan CI, besar efek, dan kesimpulan dalam konteks – beserta keterbatasan desain.
 
 **Jembatan ke sesi berikutnya**: uji t hanya membandingkan **dua** mean. Bagaimana jika ada tiga kelompok atau lebih – misalnya enam jenis pakan pada chickwts? Melakukan banyak uji t berpasangan menggelembungkan kesalahan Tipe I (ingat uji berganda). Pertemuan 12 memperkenalkan **uji F** dan **One-Way ANOVA** sebagai solusinya.
-
-## Referensi Pendukung
-
-Materi ini merangkum topik uji z dan uji t untuk satu dan dua sampel (*one-sample and two-sample tests*) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:
-
-• Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 11: Uji z dan
-Uji t.
-
-• Delacre, M., Lakens, D., & Leys, C. (2017). Why Psychologists Should by Default Use Welch’s t-test Instead of Student’s t-test. *International Review of Social Psychology*, 30(1), 92–101.
-
-• Cohen, J. (1988). *Statistical Power Analysis for the Behavioral Sciences* (2nd ed.). Lawrence Erlbaum.
-
-• Dokumentasi resmi R: ?t.test, ?qt, ?qqnorm, ?sleep, ?ToothGrowth (dapat diakses lang- sung di R/RStudio).

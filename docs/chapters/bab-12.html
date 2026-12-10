@@ -439,7 +439,9 @@ ratio of variances
 </div>
 </div>
 <p><strong>Kesimpulan</strong>: varians mesin A sekitar 2.8 kali varians mesin B (p = 0.048). Pada taraf 5%, konsistensi kedua mesin berbeda secara signifikan; mesin B lebih konsisten.</p>
+<blockquote class="blockquote">
 <p><strong>Peringatan</strong>: uji F untuk dua varians <strong>sangat peka</strong> terhadap penyimpangan normalitas. Untuk memilih antara uji t <em>pooled</em> dan Welch, jangan mengandalkan uji F – cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di <strong>ANOVA</strong>.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -938,7 +940,9 @@ Proyek-Diskusi     7 1.07437914 12.92562 0.0211259</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>Membaca hasil:</strong> pasangan yang selang kepercayaannya tidak memuat nol (dan <em>p adj</em> <span class="math inline">\(\leq 0{,}05\)</span>) berbeda secara signifikan. Pada data ini, pasangan yang berbeda signifikan: Diskusi-Ceramah, Proyek-Ceramah, Proyek-Diskusi – artinya ketiga metode berbeda satu sama lain, dengan metode Proyek tertinggi.</p>
+<blockquote class="blockquote">
 <p><strong>Urutan kerja yang benar:</strong> ANOVA dahulu; jika <span class="math inline">\(H_0\)</span> ditolak, baru uji lanjut. Melakukan uji lanjut ketika ANOVA tidak signifikan – lalu melaporkan satu pasangan yang “signifikan” – adalah bentuk <em>p-hacking</em>.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -1622,10 +1626,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <li>Asumsi: independensi, normalitas residual, dan kesamaan varians. Jika varians berbeda, gunakan <em>Welch</em> ANOVA atau transformasi.</li>
 <li>ANOVA signifikan hanya berarti “ada perbedaan di suatu tempat”: lanjutkan dengan <em>Tukey HSD</em> dan laporkan <span class="math inline">\(\eta^2\)</span> serta selisih mean dengan CI.</li>
 </ol>
+<blockquote class="blockquote">
 <p><strong>Jembatan ke sesi berikutnya:</strong> bagaimana jika ada dua faktor sekaligus – misalnya jenis suplemen dan dosis pada <code>ToothGrowth</code>? Pertemuan 13 membahas <em>Two-Way ANOVA</em>, termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf faktor lainnya.</p>
-<center>
-──────────────────────────────────────
-</center>
+</blockquote>
 
 
 </section>

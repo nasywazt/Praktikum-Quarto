@@ -318,7 +318,6 @@ window.Quarto = {
   <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">8.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
   <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">8.12</span> Glosarium Istilah</a></li>
   <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">8.13</span> Rangkuman dan Kesimpulan</a></li>
-  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">8.14</span> Referensi Pendukung</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/nasywazt/Praktikum-Quarto.git/edit/main/chapters/bab-11.qmd" class="toc-action"><i class="bi bi-github"></i>Sunting laman ini</a></li><li><a href="https://github.com/nasywazt/Praktikum-Quarto.git/issues/new" class="toc-action"><i class="bi empty"></i>Laporkan isu</a></li></ul></div></nav>
     </div>
@@ -415,6 +414,9 @@ window.Quarto = {
 </table>
 <p><strong>Dalam praktik, uji t adalah pilihan bawaan</strong>. Uji z dipakai bila σ benar-benar diketahui dari proses yang stabil (misalnya spesifikasi mesin) atau bila sampel sangat besar sehingga s ≈ σ dan distribusi t praktis sama dengan normal.</p>
 <p><strong>Interpretasi -&gt;</strong> Jadi pilihan uji itu ditentukan oleh desain datanya, bukan oleh angkanya. Dan di dunia nyata σ hampir nggak pernah diketahui, jadi t itu pilihan bawaan. z cuma dipakai kalau σ memang pasti atau sampelnya besar banget.</p>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="uji-z" class="level2" data-number="8.2">
@@ -469,7 +471,12 @@ window.Quarto = {
 </div>
 </div>
 <p><strong>Kesimpulan</strong>: selisih rata-rata nilai belanja sampel sekitar Rp 11.300 (Bandung lebih tinggi), p- value = 0.179. Pada taraf 5%, bukti belum cukup untuk menyatakan rata-rata nilai belanja kedua kota berbeda; selang kepercayaan selisihnya masih memuat nol. Selisih di sampel bisa saja muncul karena variasi sampling – data nilai belanja sangat beragam. Meskipun data individu menjulur kanan, CLT menjamin ̄x1 − ̄x2 mendekati normal karena kedua sampel besar.</p>
+<blockquote class="blockquote">
 <p><strong>Interpretasi -&gt;</strong> z dan t sama-sama mengukur seberapa jauh selisih dari nol dalam satuan SE. z dipakai kalau σ diketahui atau sampel sangat besar. Di contoh Bandung vs Surabaya, CI selisihnya memuat nol, itu sebabnya p = 0,179 dan kita gagal menolak H₀.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="distribusi-t-dan-asumsinya" class="level2" data-number="8.3">
@@ -574,7 +581,12 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Pola <strong>melengkung</strong> menandakan kemencengan; satu titik yang jauh dari garis menandakan outlier.</p>
+<blockquote class="blockquote">
 <p><strong>Interpretasi -&gt;</strong> Asumsi normalitas makin penting kalau n kecil, dan QQ-plot dipakai untuk mengecek.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="uji-t-satu-sampel" class="level2" data-number="8.4">
@@ -655,7 +667,12 @@ attr(,"conf.level")
 <section id="langkah-5-kesimpulan" class="level3" data-number="8.4.4">
 <h3 data-number="8.4.4" class="anchored" data-anchor-id="langkah-5-kesimpulan"><span class="header-section-number">8.4.4</span> Langkah 5: Kesimpulan</h3>
 <p>t(17) = 2.36, p = 0.0152. Pada taraf 5%, terdapat bukti yang cukup bahwa rata-rata waktu penyelesaian tiket <strong>melebihi target 24 jam</strong>. Taksiran rata-ratanya 25.7 jam (CI 95%: 24.2–27.3 jam), sehingga kelebihannya kemungkinan antara 0.2 dan 3.3 jam.</p>
+<blockquote class="blockquote">
 <p><strong>Interpretasi -&gt;</strong> Untuk uji t satu sampel, uji satu arah hanya memberi CI satu sisi. Untuk melaporkan rentang rata-rata, gunakan CI dua sisi.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="uji-t-dua-sampel-independen" class="level2" data-number="8.5">
@@ -856,7 +873,12 @@ mean of x mean of y
 </div>
 </div>
 <p>Uji <em>pooled</em> menolak H0 yang benar jauh lebih sering dari 5%, sedangkan Welch tetap mendekati 5%.</p>
+<blockquote class="blockquote">
 <p><strong>Interpretasi -&gt;</strong> Pakai Welch aja sebagai bawaan. Di simulasi, pooled salah menolak H₀ sampai 25,5%, sedangkan Welch tetap 5,2%. Cohen’s d (0,6 di contoh A/B) nunjukin seberapa besar selisihnya.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="uji-t-berpasangan" class="level2" data-number="8.6">
@@ -993,8 +1015,13 @@ mean difference
 </div>
 </div>
 <p>Karyawan sangat berbeda kemampuan awalnya (SD skor sekitar 11 poin), tetapi kenaikan tiap orang relatif <strong>konsisten</strong> (SD selisih hanya sekitar 1.8). Analisis berpasangan <strong>menghilangkan variasi antarindividu</strong> dan hanya melihat perubahan dalam diri setiap orang, sehingga jauh lebih peka. Analisis independen mencampuradukkan perbedaan antarkaryawan dengan efek pelatihan, sehingga efek yang jelas pun tampak tidak signifikan.</p>
+<blockquote class="blockquote">
 <p><strong>Catatan desain</strong>: tanpa <strong>kelompok kontrol</strong>, kenaikan skor tidak dapat sepenuhnya dikaitkan dengan pelatihan – bisa karena efek latihan mengerjakan tes yang sama dua kali. Desain terbaik membandingkan selisih kelompok yang dilatih dengan kelompok kontrol yang diacak.</p>
+</blockquote>
 <p><strong>Interpretasi -&gt;</strong> Intinya uji satu sampel terhadap selisih tiap orang. Di contoh pelatihan, kalau dianalisis berpasangan t = 8,91, tapi kalau salah dianggap independen cuma 1,09. Soalnya perbedaan kemampuan antar-orang menutupi kenaikan yang sebenarnya konsisten.</p>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="menafsirkan-dan-melaporkan-hasil" class="level2" data-number="8.7">
@@ -1068,7 +1095,12 @@ attr(,"conf.level")
 <h3 data-number="8.7.2" class="anchored" data-anchor-id="format-pelaporan"><span class="header-section-number">8.7.2</span> Format Pelaporan</h3>
 <p>Sebuah laporan hasil uji yang lengkap memuat: <strong>uji yang dipakai, statistik uji dengan df, p-value, besar efek dengan selang kepercayaan, dan kesimpulan dalam konteks</strong>. Contoh:</p>
 <p>“Uji t Welch menunjukkan waktu <em>checkout</em> desain baru (M = 65.8 detik, SD = 10.2) lebih cepat daripada desain lama (M = 73.5, SD = 15.4), t(45.8) = 2.24, p = 0.03, selisih 7.7 detik (CI 95%: 0.8–14.6), d = 0.6.”</p>
+<blockquote class="blockquote">
 <p><strong>Interpretasi -&gt;</strong> Output t.test() isinya t, df, p, CI, dan rata-rata. Waktu lapor, jangan cuma p-value: sertakan selisih, CI, besar efek, dan kesimpulan dalam konteks.</p>
+</blockquote>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="studi-kasus-komprehensif-evaluasi-program-pelatihan-analitik" class="level2" data-number="8.8">
@@ -1211,6 +1243,9 @@ mean of x mean of y
 <li><strong>Apa keterbatasan kesimpulan Q3?</strong></li>
 </ol>
 <p>Jika peserta <strong>memilih sendiri</strong> format pelatihannya, kelompok luring dan daring mungkin berbeda dalam hal lain (motivasi, jabatan, jarak rumah) – <em>confounding</em> (Pertemuan 3). Kesimpulan sebab-akibat tentang format membutuhkan <strong>pengacakan</strong> peserta ke format pelatihan.</p>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="latihan-mandiri" class="level2" data-number="8.9">
@@ -1400,6 +1435,9 @@ mean of x
 <span id="cb92-4"><a href="#cb92-4" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) "Gagal menolak H0" bukan bukti "tidak berpengaruh"; laporkan CI selisih dan besar efek.</span></span>
 <span id="cb92-5"><a href="#cb92-5" aria-hidden="true" tabindex="-1"></a><span class="co"># (3) Periksa juga urutan perlakuan (sebaiknya diacak/diseimbangkan untuk menghindari efek belajar).</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 </section>
 <section id="kesalahan-umum-dalam-uji-z-dan-uji-t" class="level2" data-number="8.10">
@@ -1418,6 +1456,9 @@ mean of x
 <li><p><strong>Membandingkan <em>post-test</em> antarkelompok tanpa memperhitungkan skor awal</strong> – gunakan gain atau metode yang mengendalikan skor awal.</p></li>
 </ol>
 <p><strong>Interpretasi</strong> -&gt; Sebelas kesalahan ini bisa dikelompokkan jadi tiga: salah pilih uji (berpasangan vs independen, z vs t, pooled vs Welch), salah baca atau lapor (lupa alternative, urutan x dan y tertukar, hanya melapor p-value), dan salah tarik kesimpulan (sebab-akibat dari kelompok yang tidak diacak, pre-post tanpa kontrol).</p>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 <section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="8.11">
 <h2 data-number="8.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">8.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
@@ -1495,6 +1536,9 @@ mean of x
 </tr>
 </tbody>
 </table>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 <section id="glosarium-istilah" class="level2" data-number="8.12">
 <h2 data-number="8.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">8.12</span> Glosarium Istilah</h2>
@@ -1572,6 +1616,9 @@ mean of x
 </tr>
 </tbody>
 </table>
+<center>
+──────────────────────────────────────
+</center>
 </section>
 <section id="rangkuman-dan-kesimpulan" class="level2" data-number="8.13">
 <h2 data-number="8.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">8.13</span> Rangkuman dan Kesimpulan</h2>
@@ -1584,14 +1631,6 @@ mean of x
 <li><p><strong>Laporkan secara lengkap</strong>: statistik uji, df, <em>p-value</em>, selisih dengan CI, besar efek, dan kesimpulan dalam konteks – beserta keterbatasan desain.</p></li>
 </ol>
 <p><strong>Jembatan ke sesi berikutnya</strong>: uji t hanya membandingkan <strong>dua</strong> mean. Bagaimana jika ada tiga kelompok atau lebih – misalnya enam jenis pakan pada chickwts? Melakukan banyak uji t berpasangan menggelembungkan kesalahan Tipe I (ingat uji berganda). Pertemuan 12 memperkenalkan <strong>uji F</strong> dan <strong>One-Way ANOVA</strong> sebagai solusinya.</p>
-</section>
-<section id="referensi-pendukung" class="level2" data-number="8.14">
-<h2 data-number="8.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">8.14</span> Referensi Pendukung</h2>
-<p>Materi ini merangkum topik uji z dan uji t untuk satu dan dua sampel (<em>one-sample and two-sample tests</em>) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:</p>
-<p>• Modul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 11: Uji z dan Uji t.</p>
-<p>• Delacre, M., Lakens, D., &amp; Leys, C. (2017). Why Psychologists Should by Default Use Welch’s t-test Instead of Student’s t-test. <em>International Review of Social Psychology</em>, 30(1), 92–101.</p>
-<p>• Cohen, J. (1988). <em>Statistical Power Analysis for the Behavioral Sciences</em> (2nd ed.). Lawrence Erlbaum.</p>
-<p>• Dokumentasi resmi R: ?t.test, ?qt, ?qqnorm, ?sleep, ?ToothGrowth (dapat diakses lang- sung di R/RStudio).</p>
 
 
 </section>
