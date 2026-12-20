@@ -15173,6 +15173,11 @@ faktor lainnya.
 
 \chapter{Two-Way ANOVA}\label{two-way-anova}
 
+\begin{quote}
+Two-Way ANOVA adalah ANOVA yang menguji pengaruh dua faktor sekaligus
+terhadap satu variabel numerik, dengan tiga hal yang diuji
+\end{quote}
+
 \section{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -15250,6 +15255,13 @@ dikombinasikan dengan setiap taraf platform.
   Gambar         5      5       5
   Video          5      5       5
 \end{verbatim}
+
+\begin{quote}
+Interpretasi -\textgreater{} Tiap taraf satu faktor dikombinasikan
+dengan tiap taraf faktor lain. Yang dilihat ada tiga: efek utama A, efek
+utama B, dan interaksi. Garis yang tidak sejajar di plot interaksi
+menandakan interaksi.
+\end{quote}
 
 \section{\texorpdfstring{table(iklan\(format, iklan\)platform) \# desain
 seimbang: 5 per
@@ -15364,6 +15376,13 @@ berpengaruh, hanya arahnya berbalik menurut taraf B. Inilah alasan
 \section{Model dan Dekomposisi
 Variasi}\label{model-dan-dekomposisi-variasi}
 
+\begin{quote}
+Model dan dekomposisi variasi adalah cara menggambarkan bahwa setiap
+nilai data terdiri dari rata-rata keseluruhan, efek kelompok, dan galat
+acak, lalu total variasi data (SST) dipecah menjadi variasi antar
+kelompok (SSB) dan variasi dalam kelompok (SSW).
+\end{quote}
+
 \subsection{Model Two-Way ANOVA}\label{model-two-way-anova}
 
 \[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]
@@ -15443,6 +15462,12 @@ Total & \(SST = \sum (y_{ijk} - \bar{y})^2\) & \(abn - 1\) \\
 Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang
 diprediksi oleh efek utama saja
 (\(\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}\)).
+
+\begin{quote}
+Interpretasi -\textgreater{} Nilai data dipecah jadi mean umum, efek A,
+efek B, interaksi, dan galat. Ada tiga pasang hipotesis, satu untuk tiap
+efek.
+\end{quote}
 
 ──────────────────────────────────────
 
@@ -15800,8 +15825,6 @@ OJ & 13.23 & 22.70 & 26.06 \\
 VC & 7.98 & 16.77 & 26.14 \\
 \end{longtable}
 
-──────────────────────────────────────
-
 \begin{Shaded}
 \begin{Highlighting}[]
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
@@ -15820,6 +15843,12 @@ VC & 7.98 & 16.77 & 26.14 \\
 \FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
 \end{Highlighting}
 \end{Shaded}
+
+\begin{quote}
+Interpretasi -\textgreater{} Eksplorasi: mengenali desain dan data.
+Dosis diubah jadi faktor, dan plot interaksi memberi dugaan awal bahwa
+garisnya tidak sejajar.
+\end{quote}
 
 \subsection{Langkah 2: Two-Way ANOVA}\label{langkah-2-two-way-anova}
 
@@ -15852,6 +15881,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
     0.224     0.773     0.132 
 \end{verbatim}
 
+\begin{quote}
+Interpretasi -\textgreater{} Two-Way ANOVA: menguji efek utama cara
+pemberian, efek utama dosis, dan interaksinya.
+\end{quote}
+
 \subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi-1}
 
 \begin{Shaded}
@@ -15875,6 +15909,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 \begin{verbatim}
 [1] 1.91
 \end{verbatim}
+
+\begin{quote}
+Interpretasi -\textgreater{} Asumsi: memastikan hasil ANOVA bisa
+dipercaya lewat QQ-plot residual dan rasio SD antarsel.
+\end{quote}
 
 \subsection{Langkah 4: Simple Effects Cara Pemberian di Setiap
 Dosis}\label{langkah-4-simple-effects-cara-pemberian-di-setiap-dosis}
@@ -15908,6 +15947,12 @@ Dosis}\label{langkah-4-simple-effects-cara-pemberian-di-setiap-dosis}
 1 & 5.93 & 3.6514 & 0.0018 \\
 2 & -0.08 & -0.0493 & 1.0000 \\
 \end{longtable}
+
+\begin{quote}
+Interpretasi -\textgreater{} Simple Effects: karena interaksi
+signifikan, cek di dosis mana cara pemberian berbeda. OJ unggul di dosis
+0,5 dan 1 mg, tapi di 2 mg keduanya sama.
+\end{quote}
 
 \subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-9}

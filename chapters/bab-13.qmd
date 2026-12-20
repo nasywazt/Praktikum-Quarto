@@ -107,7 +107,7 @@ Pada pola **bersilangan***, rata-rata marginal A1 dan A2 **sama persis** – efe
 
 ## Model dan Dekomposisi Variasi
 
-
+> Model dan dekomposisi variasi adalah cara menggambarkan bahwa setiap nilai data terdiri dari rata-rata keseluruhan, efek kelompok, dan galat acak, lalu total variasi data (SST) dipecah menjadi variasi antar kelompok (SSB) dan variasi dalam kelompok (SSW).
 
 ### Model Two-Way ANOVA
 
@@ -136,6 +136,8 @@ dengan $\alpha_i$ = efek taraf ke-$i$ faktor $A$, $\beta_j$ = efek taraf ke-$j$ 
 | Total | $SST = \sum (y_{ijk} - \bar{y})^2$ | $abn - 1$ |
 
 Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang diprediksi oleh efek utama saja ($\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}$).
+
+> Interpretasi -> Nilai data dipecah jadi mean umum, efek A, efek B, interaksi, dan galat. Ada tiga pasang hipotesis, satu untuk tiap efek.
 
 <center>──────────────────────────────────────</center>
 
@@ -294,7 +296,6 @@ kable(round(tapply(tg$len, list(tg$supp, tg$dose), mean), 2), caption = "Mean se
 ```
 
 
-<center>──────────────────────────────────────</center>
 
 ```{r}
 par(mfrow = c(1, 2))
@@ -309,6 +310,8 @@ trace.label = "Cara", main = "Plot interaksi")
 par(mfrow = c(1, 1))
 ```
 
+> Interpretasi -> Eksplorasi: mengenali desain dan data. Dosis diubah jadi faktor, dan plot interaksi memberi dugaan awal bahwa garisnya tidak sejajar.
+
 ### Langkah 2: Two-Way ANOVA
 
 ```{r}
@@ -320,6 +323,8 @@ summary(model_tg)
 ss_tg <- summary(model_tg)[[1]][["Sum Sq"]]
 round(setNames(ss_tg[1:3] / (ss_tg[1:3] + ss_tg[4]), c("supp", "dose", "supp:dose")), 3)
 ```
+
+> Interpretasi -> Two-Way ANOVA: menguji efek utama cara pemberian, efek utama dosis, dan interaksinya.
 
 ### Langkah 3: Asumsi
 
@@ -335,6 +340,8 @@ par(mfrow = c(1, 1))
 round(max(tapply(tg$len, list(tg$supp, tg$dose), sd)) / min(tapply(tg$len, list(tg$supp, tg$dose), sd)), 2)
 ```
 
+> Interpretasi -> Asumsi: memastikan hasil ANOVA bisa dipercaya lewat QQ-plot residual dan rasio SD antarsel.
+
 ### Langkah 4: Simple Effects Cara Pemberian di Setiap Dosis
 
 ```{r}
@@ -347,6 +354,8 @@ p_Bonferroni = min(1, 3 * 2 * pt(-abs(t_), dfE_tg)))
 }))
 kable(round(simple_tg, 4), caption = "Efek cara pemberian (OJ - VC) di setiap dosis")
 ```
+
+> Interpretasi -> Simple Effects: karena interaksi signifikan, cek di dosis mana cara pemberian berbeda. OJ unggul di dosis 0,5 dan 1 mg, tapi di 2 mg keduanya sama.
 
 ### Pertanyaan Diskusi dan Jawaban
 
