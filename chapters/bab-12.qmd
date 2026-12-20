@@ -28,9 +28,13 @@ round(rowMeans(hasil), 3) # proporsi "menemukan perbedaan" padahal tidak ada
 
 Pendekatan 15 uji t “menemukan” perbedaan palsu jauh lebih sering dari 5%, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar 5%.
 
+> Interpretasi -> Banyak uji t untuk banyak kelompok membuat peluang "menemukan" perbedaan palsu melonjak jauh di atas 5%. ANOVA menggantinya dengan satu uji.
+
 <center>──────────────────────────────────────</center>
 
 ## Uji F: Membandingkan Dua Varians
+
+Uji F (untuk dua varians) adalah uji hipotesis untuk memeriksa apakah dua populasi punya tingkat keragaman (varians) yang sama atau berbeda.
 
 ### Distribusi F
 

@@ -230,7 +230,7 @@
 
 \title{Introduction to Statistics}
 \author{Nasywa Zakkiyah Tafsir}
-\date{2026-12-10}
+\date{2026-12-20}
 \begin{document}
 \frontmatter
 \maketitle
@@ -13824,6 +13824,9 @@ Pendekatan 15 uji t ``menemukan'' perbedaan palsu jauh lebih sering dari
 \section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
+Uji F (untuk dua varians) adalah uji hipotesis untuk memeriksa apakah
+dua populasi punya tingkat keragaman (varians) yang sama atau berbeda.
+
 \subsection{Distribusi F}\label{distribusi-f}
 
 Jika dua sampel independen berasal dari populasi normal dengan varians
@@ -15102,6 +15105,1166 @@ sekaligus -- misalnya jenis suplemen dan dosis pada
 termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf
 faktor lainnya.
 \end{quote}
+
+\bookmarksetup{startatroot}
+
+\chapter{Two-Way ANOVA}\label{two-way-anova}
+
+\section{Konsep Desain Faktorial}\label{konsep-desain-faktorial}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3103}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2069}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4828}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Istilah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Arti
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contoh iklan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Variabel dependen} & Variabel numerik yang diukur &
+\emph{Click-through rate} (CTR, \%) \\
+\textbf{Faktor \(A\)} & Variabel kategorik pertama, dengan \(a\) taraf &
+Format: Video, Gambar (\(a = 2\)) \\
+\textbf{Faktor \(B\)} & Variabel kategorik kedua, dengan \(b\) taraf &
+Platform: Instagram, TikTok, YouTube (\(b = 3\)) \\
+\textbf{Sel} & Satu kombinasi taraf \(A\) dan \(B\) & Video--TikTok \\
+\textbf{Replikasi (\(n\))} & Banyaknya observasi per sel & 5 kampanye
+per kombinasi \\
+\textbf{Desain seimbang} & Semua sel berukuran sama &
+\(2 \times 3 \times 5 = 30\) observasi \\
+\end{longtable}
+}
+
+Desain ini disebut \textbf{faktorial 2×3}: setiap taraf format
+dikombinasikan dengan setiap taraf platform.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1301}\NormalTok{)}
+\NormalTok{iklan }\OtherTok{\textless{}{-}} \FunctionTok{expand.grid}\NormalTok{(}\AttributeTok{ulangan =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{5}\NormalTok{, }\AttributeTok{platform =} \FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{),}
+
+\AttributeTok{format =} \FunctionTok{c}\NormalTok{(}\StringTok{"Gambar"}\NormalTok{, }\StringTok{"Video"}\NormalTok{))}
+\NormalTok{iklan }\OtherTok{\textless{}{-}}\NormalTok{ iklan[, }\FunctionTok{c}\NormalTok{(}\StringTok{"format"}\NormalTok{, }\StringTok{"platform"}\NormalTok{, }\StringTok{"ulangan"}\NormalTok{)]}
+\NormalTok{mean\_sel }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{2.4}\NormalTok{, }\FloatTok{2.1}\NormalTok{, }\FloatTok{1.8}\NormalTok{, }\CommentTok{\# Gambar: IG, TikTok, YouTube}
+
+\FloatTok{2.6}\NormalTok{, }\FloatTok{3.9}\NormalTok{, }\FloatTok{2.9}\NormalTok{), }\CommentTok{\# Video}
+\AttributeTok{nrow =} \DecValTok{2}\NormalTok{, }\AttributeTok{byrow =} \ConstantTok{TRUE}\NormalTok{,}
+\AttributeTok{dimnames =} \FunctionTok{list}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"Gambar"}\NormalTok{, }\StringTok{"Video"}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\StringTok{"Instagram"}\NormalTok{, }\StringTok{"TikTok"}\NormalTok{, }\StringTok{"YouTube"}\NormalTok{)))}
+
+\NormalTok{iklan}\SpecialCharTok{$}\NormalTok{ctr }\OtherTok{\textless{}{-}} \FunctionTok{round}\NormalTok{(mean\_sel[}\FunctionTok{cbind}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{format),}
+\FunctionTok{as.character}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{platform))] }\SpecialCharTok{+} \FunctionTok{rnorm}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(iklan), }\DecValTok{0}\NormalTok{, }\FloatTok{0.35}\NormalTok{), }\DecValTok{2}\NormalTok{)}
+\FunctionTok{head}\NormalTok{(iklan)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  format  platform ulangan  ctr
+1 Gambar Instagram       1 2.46
+2 Gambar Instagram       2 2.28
+3 Gambar Instagram       3 2.52
+4 Gambar Instagram       4 2.66
+5 Gambar Instagram       5 1.83
+6 Gambar    TikTok       1 2.26
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{format, iklan}\SpecialCharTok{$}\NormalTok{platform) }\CommentTok{\# desain seimbang: 5 per sel}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        
+         Instagram TikTok YouTube
+  Gambar         5      5       5
+  Video          5      5       5
+\end{verbatim}
+
+\section{\texorpdfstring{table(iklan\(format, iklan\)platform) \# desain
+seimbang: 5 per
+sel}{table(iklanformat, iklanplatform) \# desain seimbang: 5 per sel}}\label{tableiklanformat-iklanplatform-desain-seimbang-5-per-sel}
+
+\subsection{Tabel Mean Sel dan Mean
+Marginal}\label{tabel-mean-sel-dan-mean-marginal}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(knitr)}
+\NormalTok{tab\_mean }\OtherTok{\textless{}{-}} \FunctionTok{tapply}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{ctr, }\FunctionTok{list}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{format, iklan}\SpecialCharTok{$}\NormalTok{platform), mean)}
+\NormalTok{tab\_lengkap }\OtherTok{\textless{}{-}} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{cbind}\NormalTok{(tab\_mean, }\AttributeTok{Mean\_format =} \FunctionTok{rowMeans}\NormalTok{(tab\_mean)),}
+\AttributeTok{Mean\_platform =} \FunctionTok{c}\NormalTok{(}\FunctionTok{colMeans}\NormalTok{(tab\_mean), }\FunctionTok{mean}\NormalTok{(iklan}\SpecialCharTok{$}\NormalTok{ctr)))}
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{round}\NormalTok{(tab\_lengkap, }\DecValTok{3}\NormalTok{), }\AttributeTok{caption =} \StringTok{"Mean sel dan mean marginal CTR (\%)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Mean sel dan mean marginal CTR (\%)}\tabularnewline
+\toprule\noalign{}
+& Instagram & TikTok & YouTube & Mean\_format \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Instagram & TikTok & YouTube & Mean\_format \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gambar & 2.350 & 1.944 & 1.902 & 2.065 \\
+Video & 2.626 & 3.774 & 2.806 & 3.069 \\
+Mean\_platform & 2.488 & 2.859 & 2.354 & 2.567 \\
+\end{longtable}
+
+• \textbf{Efek utama format}: bandingkan mean marginal \textbf{baris}
+(rata-rata semua platform).
+
+• \textbf{Efek utama platform}: bandingkan mean marginal \textbf{kolom}
+(rata-rata kedua format).
+
+• \textbf{Efek interaksi}: apakah \textbf{selisih} Video -- Gambar sama
+di setiap platform?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(tab\_mean[}\StringTok{"Video"}\NormalTok{, ] }\SpecialCharTok{{-}}\NormalTok{ tab\_mean[}\StringTok{"Gambar"}\NormalTok{, ], }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Instagram    TikTok   YouTube 
+    0.276     1.830     0.904 
+\end{verbatim}
+
+Keunggulan video jauh lebih besar di TikTok daripada di Instagram.
+Selisih yang \textbf{berubah-ubah} antartaraf faktor lain inilah tanda
+\textbf{interaksi}.
+
+\subsection{Plot Interaksi}\label{plot-interaksi}
+
+Plot interaksi menggambar mean sel: satu garis untuk setiap taraf faktor
+A, di sepanjang taraf faktor B.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{interaction.plot}\NormalTok{(}\AttributeTok{x.factor =}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{platform, }\AttributeTok{trace.factor =}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{format, }\AttributeTok{response =}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{ctr,}
+
+\AttributeTok{type =} \StringTok{"b"}\NormalTok{, }\AttributeTok{pch =} \FunctionTok{c}\NormalTok{(}\DecValTok{16}\NormalTok{, }\DecValTok{17}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{),}
+\AttributeTok{xlab =} \StringTok{"Platform"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Rata{-}rata CTR (\%)"}\NormalTok{, }\AttributeTok{trace.label =} \StringTok{"Format"}\NormalTok{,}
+\AttributeTok{main =} \StringTok{"Plot Interaksi: Format x Platform"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-5-1.pdf}}
+
+\textbf{Kaidah membaca}: garis \textbf{sejajar} = tidak ada interaksi;
+garis tidak sejajar (melebar, menyempit, atau bersilangan) = ada
+interaksi.
+
+\subsection{Empat Pola Khas}\label{empat-pola-khas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pola }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+\StringTok{"Hanya efek utama A"} \OtherTok{=} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\DecValTok{5}\NormalTok{, }\DecValTok{5}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\DecValTok{8}\NormalTok{, }\DecValTok{8}\NormalTok{, }\DecValTok{8}\NormalTok{)),}
+\StringTok{"Efek utama A dan B, tanpa interaksi"} \OtherTok{=} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{6}\NormalTok{, }\DecValTok{8}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\DecValTok{6}\NormalTok{, }\DecValTok{8}\NormalTok{, }\DecValTok{10}\NormalTok{)),}
+\StringTok{"Interaksi (melebar)"} \OtherTok{=} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\FloatTok{5.5}\NormalTok{, }\DecValTok{6}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\DecValTok{5}\NormalTok{, }\FloatTok{7.5}\NormalTok{, }\DecValTok{10}\NormalTok{)),}
+\StringTok{"Interaksi bersilangan"} \OtherTok{=} \FunctionTok{rbind}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{6}\NormalTok{, }\DecValTok{8}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\DecValTok{8}\NormalTok{, }\DecValTok{6}\NormalTok{, }\DecValTok{4}\NormalTok{))}
+\NormalTok{)}
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{), }\AttributeTok{mar =} \FunctionTok{c}\NormalTok{(}\DecValTok{4}\NormalTok{, }\DecValTok{4}\NormalTok{, }\DecValTok{3}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\ControlFlowTok{for}\NormalTok{ (nm }\ControlFlowTok{in} \FunctionTok{names}\NormalTok{(pola)) \{}
+\FunctionTok{matplot}\NormalTok{(}\FunctionTok{t}\NormalTok{(pola[[nm]]), }\AttributeTok{type =} \StringTok{"b"}\NormalTok{, }\AttributeTok{pch =} \FunctionTok{c}\NormalTok{(}\DecValTok{16}\NormalTok{, }\DecValTok{17}\NormalTok{), }\AttributeTok{lty =} \DecValTok{1}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{), }\AttributeTok{xaxt =} \StringTok{"n"}\NormalTok{, }\AttributeTok{ylim =} \FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{11}\NormalTok{),}
+\AttributeTok{xlab =} \StringTok{"Faktor B"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Mean"}\NormalTok{, }\AttributeTok{main =}\NormalTok{ nm)}
+\FunctionTok{axis}\NormalTok{(}\DecValTok{1}\NormalTok{, }\AttributeTok{at =} \DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{, }\AttributeTok{labels =} \FunctionTok{c}\NormalTok{(}\StringTok{"B1"}\NormalTok{, }\StringTok{"B2"}\NormalTok{, }\StringTok{"B3"}\NormalTok{))}
+\FunctionTok{legend}\NormalTok{(}\StringTok{"topleft"}\NormalTok{, }\AttributeTok{legend =} \FunctionTok{c}\NormalTok{(}\StringTok{"A1"}\NormalTok{, }\StringTok{"A2"}\NormalTok{), }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{), }\AttributeTok{lwd =}
+\DecValTok{2}\NormalTok{, }\AttributeTok{bty =} \StringTok{"n"}\NormalTok{, }\AttributeTok{cex =} \FloatTok{0.8}\NormalTok{)}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-6-1.pdf}}
+
+Pada pola \textbf{bersilangan}*, rata-rata marginal A1 dan A2
+\textbf{sama persis} -- efek utama A tampak nol - padahal A sangat
+berpengaruh, hanya arahnya berbalik menurut taraf B. Inilah alasan
+\textbf{interaksi harus diperiksa sebelum menafsirkan efek utama}.
+
+──────────────────────────────────────
+
+\section{Model dan Dekomposisi
+Variasi}\label{model-dan-dekomposisi-variasi}
+
+\subsection{Model Two-Way ANOVA}\label{model-two-way-anova}
+
+\[y_{ijk} = \mu + \alpha_i + \beta_j + (\alpha\beta)_{ij} + \varepsilon_{ijk}\]
+
+dengan \(\alpha_i\) = efek taraf ke-\(i\) faktor \(A\), \(\beta_j\) =
+efek taraf ke-\(j\) faktor \(B\), \((\alpha\beta)_{ij}\) = efek
+interaksi, dan \(\varepsilon_{ijk}\) = galat acak.
+
+\subsection{Tiga Pasang Hipotesis}\label{tiga-pasang-hipotesis}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Efek
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(H_0\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(H_1\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Utama \(A\) & \(\alpha_1 = \cdots = \alpha_a = 0\) (mean marginal \(A\)
+sama) & Setidaknya satu \(\alpha_i \neq 0\) \\
+Utama \(B\) & \(\beta_1 = \cdots = \beta_b = 0\) (mean marginal \(B\)
+sama) & Setidaknya satu \(\beta_j \neq 0\) \\
+Interaksi \(A \times B\) & Semua \((\alpha\beta)_{ij} = 0\) (efek \(A\)
+sama di setiap taraf \(B\)) & Setidaknya satu
+\((\alpha\beta)_{ij} \neq 0\) \\
+\end{longtable}
+}
+
+\subsection{Dekomposisi (Desain
+Seimbang)}\label{dekomposisi-desain-seimbang}
+
+\textbf{Notasi:} \(\bar{y}_{\cdot\cdot}\) = \emph{grand mean};
+\(\bar{y}_{i\cdot}\) = mean taraf \(i\) faktor \(A\);
+\(\bar{y}_{\cdot j}\) = mean taraf \(j\) faktor \(B\); \(\bar{y}_{ij}\)
+= mean sel.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4444}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2222}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Sumber
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SS
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(df\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Faktor \(A\) & \(SSA = bn \sum_i (\bar{y}_{i\cdot} - \bar{y})^2\) &
+\(a - 1\) \\
+Faktor \(B\) & \(SSB = an \sum_j (\bar{y}_{\cdot j} - \bar{y})^2\) &
+\(b - 1\) \\
+Interaksi \(A \times B\) &
+\(SSAB = n \sum_i \sum_j (\bar{y}_{ij} - \bar{y}_{i\cdot} - \bar{y}_{\cdot j} + \bar{y})^2\)
+& \((a - 1)(b - 1)\) \\
+Galat (residual) &
+\(SSE = \sum_i \sum_j \sum_k (y_{ijk} - \bar{y}_{ij})^2\) &
+\(ab(n - 1)\) \\
+Total & \(SST = \sum (y_{ijk} - \bar{y})^2\) & \(abn - 1\) \\
+\end{longtable}
+}
+
+Suku interaksi mengukur seberapa jauh mean sel menyimpang dari yang
+diprediksi oleh efek utama saja
+(\(\bar{y}_{i\cdot} + \bar{y}_{\cdot j} - \bar{y}\)).
+
+──────────────────────────────────────
+
+\section{Tabel Two-Way ANOVA}\label{tabel-two-way-anova}
+
+\subsection{Perhitungan Manual}\label{perhitungan-manual}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{y }\OtherTok{\textless{}{-}}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{ctr; A }\OtherTok{\textless{}{-}}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{format; B }\OtherTok{\textless{}{-}}\NormalTok{ iklan}\SpecialCharTok{$}\NormalTok{platform}
+\NormalTok{a }\OtherTok{\textless{}{-}} \FunctionTok{nlevels}\NormalTok{(A); b }\OtherTok{\textless{}{-}} \FunctionTok{nlevels}\NormalTok{(B); n }\OtherTok{\textless{}{-}} \DecValTok{5}
+\NormalTok{gm }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(y)}
+\NormalTok{mA }\OtherTok{\textless{}{-}} \FunctionTok{tapply}\NormalTok{(y, A, mean); mB }\OtherTok{\textless{}{-}} \FunctionTok{tapply}\NormalTok{(y, B, mean)}
+\NormalTok{mAB }\OtherTok{\textless{}{-}} \FunctionTok{tapply}\NormalTok{(y, }\FunctionTok{list}\NormalTok{(A, B), mean)}
+\NormalTok{SSA }\OtherTok{\textless{}{-}}\NormalTok{ b }\SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{*} \FunctionTok{sum}\NormalTok{((mA }\SpecialCharTok{{-}}\NormalTok{ gm)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{SSB }\OtherTok{\textless{}{-}}\NormalTok{ a }\SpecialCharTok{*}\NormalTok{ n }\SpecialCharTok{*} \FunctionTok{sum}\NormalTok{((mB }\SpecialCharTok{{-}}\NormalTok{ gm)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{SSAB }\OtherTok{\textless{}{-}}\NormalTok{ n }\SpecialCharTok{*} \FunctionTok{sum}\NormalTok{((mAB }\SpecialCharTok{{-}} \FunctionTok{outer}\NormalTok{(mA, }\FunctionTok{rep}\NormalTok{(}\DecValTok{1}\NormalTok{, b)) }\SpecialCharTok{{-}} \FunctionTok{outer}\NormalTok{(}\FunctionTok{rep}\NormalTok{(}\DecValTok{1}\NormalTok{, a), mB) }\SpecialCharTok{+}\NormalTok{ gm)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{SSE }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{((y }\SpecialCharTok{{-}}\NormalTok{ mAB[}\FunctionTok{cbind}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(A), }\FunctionTok{as.character}\NormalTok{(B))])}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\NormalTok{SST }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{((y }\SpecialCharTok{{-}}\NormalTok{ gm)}\SpecialCharTok{\^{}}\DecValTok{2}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\AttributeTok{SSA =}\NormalTok{ SSA, }\AttributeTok{SSB =}\NormalTok{ SSB, }\AttributeTok{SSAB =}\NormalTok{ SSAB, }\AttributeTok{SSE =}\NormalTok{ SSE, }\AttributeTok{Jumlah =}\NormalTok{ SSA }\SpecialCharTok{+}\NormalTok{ SSB }\SpecialCharTok{+}\NormalTok{ SSAB }\SpecialCharTok{+}\NormalTok{ SSE, }\AttributeTok{SST =}\NormalTok{ SST), }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    SSA     SSB    SSAB     SSE  Jumlah     SST 
+ 7.5501  1.3687  3.0556  2.4524 14.4268 14.4268 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{df\_ }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(a }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{, b }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{, (a }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ (b }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{), a }\SpecialCharTok{*}\NormalTok{ b }\SpecialCharTok{*}\NormalTok{ (n }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{))}
+\NormalTok{SS }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(SSA, SSB, SSAB, SSE)}
+\NormalTok{MS }\OtherTok{\textless{}{-}}\NormalTok{ SS }\SpecialCharTok{/}\NormalTok{ df\_}
+\NormalTok{Fv }\OtherTok{\textless{}{-}}\NormalTok{ MS[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ MS[}\DecValTok{4}\NormalTok{]}
+\NormalTok{pv }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pf}\NormalTok{(Fv, df\_[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{], df\_[}\DecValTok{4}\NormalTok{])}
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{data.frame}\NormalTok{(}\AttributeTok{Sumber =} \FunctionTok{c}\NormalTok{(}\StringTok{"Format (A)"}\NormalTok{, }\StringTok{"Platform (B)"}\NormalTok{, }\StringTok{"Format x Platform"}\NormalTok{, }\StringTok{"Residual"}\NormalTok{),}
+\AttributeTok{df =}\NormalTok{ df\_, }\AttributeTok{SS =}\NormalTok{ SS, }\AttributeTok{MS =}\NormalTok{ MS, }\AttributeTok{F =} \FunctionTok{c}\NormalTok{(Fv, }\ConstantTok{NA}\NormalTok{), }\AttributeTok{p\_value =} \FunctionTok{c}\NormalTok{(pv, }\ConstantTok{NA}\NormalTok{)),}
+\AttributeTok{digits =} \DecValTok{4}\NormalTok{, }\AttributeTok{caption =} \StringTok{"Tabel Two{-}Way ANOVA (perhitungan manual)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\caption{Tabel Two-Way ANOVA (perhitungan manual)}\tabularnewline
+\toprule\noalign{}
+Sumber & df & SS & MS & F & p\_value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Sumber & df & SS & MS & F & p\_value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Format (A) & 1 & 7.5501 & 7.5501 & 73.8888 & 0.0000 \\
+Platform (B) & 2 & 1.3687 & 0.6844 & 6.6976 & 0.0049 \\
+Format x Platform & 2 & 3.0556 & 1.5278 & 14.9520 & 0.0001 \\
+Residual & 24 & 2.4524 & 0.1022 & NA & NA \\
+\end{longtable}
+
+\subsection{Dengan aov()}\label{dengan-aov-1}
+
+Notasi formula \texttt{A\ *\ B} adalah singkatan dari
+\texttt{A\ +\ B\ +\ A:B} (efek utama \(A\), efek utama \(B\), dan
+interaksi).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_iklan }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(ctr }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format }\SpecialCharTok{*}\NormalTok{ platform, }\AttributeTok{data =}\NormalTok{ iklan)}
+\FunctionTok{summary}\NormalTok{(model\_iklan)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                Df Sum Sq Mean Sq F value   Pr(>F)    
+format           1  7.550   7.550  73.889 8.65e-09 ***
+platform         2  1.369   0.684   6.698  0.00488 ** 
+format:platform  2  3.056   1.528  14.952 6.07e-05 ***
+Residuals       24  2.452   0.102                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+Hasilnya identik dengan perhitungan manual.
+
+\subsection{Besar Efek: Partial Eta
+Squared}\label{besar-efek-partial-eta-squared}
+
+Pada desain dengan beberapa faktor, besar efek yang umum dilaporkan
+adalah \emph{partial eta squared}: proporsi variasi yang dijelaskan
+sebuah efek, dari variasi efek itu ditambah galat.
+
+\[\eta_p^2 = \frac{SS_{\text{efek}}}{SS_{\text{efek}} + SSE}\]
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{setNames}\NormalTok{(SS[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ (SS[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ SSE), }\FunctionTok{c}\NormalTok{(}\StringTok{"Format"}\NormalTok{, }\StringTok{"Platform"}\NormalTok{, }\StringTok{"Interaksi"}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   Format  Platform Interaksi 
+    0.755     0.358     0.555 
+\end{verbatim}
+
+──────────────────────────────────────
+
+\section{Menafsirkan Hasil Two-Way
+ANOVA}\label{menafsirkan-hasil-two-way-anova}
+
+\subsection{Urutan Menafsirkan}\label{urutan-menafsirkan}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1169}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4026}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4805}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Langkah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jika interaksi \textbf{signifikan}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jika interaksi \textbf{tidak signifikan}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Gambar \textbf{plot interaksi}; ceritakan bagaimana efek \(A\)
+berubah menurut \(B\) & Tafsirkan efek utama secara \textbf{langsung} \\
+2 & Tafsirkan efek utama dengan \textbf{hati-hati} (efek ``rata-rata''
+bisa menyesatkan) & \textbf{Uji lanjut} (Tukey) pada faktor yang
+signifikan \\
+3 & Analisis \textbf{\emph{simple effects}}: efek \(A\) di setiap taraf
+\(B\) (atau sebaliknya) & \\
+\end{longtable}
+}
+
+Pada contoh iklan, interaksi \textbf{signifikan}. Menyatakan ``video
+lebih baik daripada gambar'' (efek utama) tidak salah secara rata-rata,
+tetapi \textbf{tidak lengkap}: keunggulan video sangat besar di TikTok,
+sedang di YouTube, dan kecil di Instagram.
+
+\subsection{Simple Effects: Efek Format di Setiap
+Platform}\label{simple-effects-efek-format-di-setiap-platform}
+
+Salah satu cara sederhana adalah menguji efek format \textbf{di dalam
+setiap platform}. Agar konsisten dengan model, taksiran galat memakai
+MSE dari model lengkap.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MSE }\OtherTok{\textless{}{-}}\NormalTok{ MS[}\DecValTok{4}\NormalTok{]; df\_E }\OtherTok{\textless{}{-}}\NormalTok{ df\_[}\DecValTok{4}\NormalTok{]}
+\NormalTok{simple }\OtherTok{\textless{}{-}} \FunctionTok{t}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(}\FunctionTok{levels}\NormalTok{(B), }\ControlFlowTok{function}\NormalTok{(pl) \{}
+\NormalTok{y\_v }\OtherTok{\textless{}{-}}\NormalTok{ y[A }\SpecialCharTok{==} \StringTok{"Video"} \SpecialCharTok{\&}\NormalTok{ B }\SpecialCharTok{==}\NormalTok{ pl]; y\_g }\OtherTok{\textless{}{-}}\NormalTok{ y[A }\SpecialCharTok{==} \StringTok{"Gambar"} \SpecialCharTok{\&}\NormalTok{ B }\SpecialCharTok{==}\NormalTok{ pl]}
+\NormalTok{selisih }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(y\_v) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(y\_g)}
+\NormalTok{se }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(MSE }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{/} \FunctionTok{length}\NormalTok{(y\_v) }\SpecialCharTok{+} \DecValTok{1} \SpecialCharTok{/} \FunctionTok{length}\NormalTok{(y\_g)))}
+\NormalTok{t\_ }\OtherTok{\textless{}{-}}\NormalTok{ selisih }\SpecialCharTok{/}\NormalTok{ se}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{Selisih\_Video\_Gambar =}\NormalTok{ selisih, }\AttributeTok{t =}\NormalTok{ t\_, }\AttributeTok{p\_value =} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_), df\_E),}
+\AttributeTok{p\_Bonferroni =} \FunctionTok{min}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3} \SpecialCharTok{*} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_), df\_E)))}
+\NormalTok{\}))}
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{round}\NormalTok{(simple, }\DecValTok{4}\NormalTok{), }\AttributeTok{caption =} \StringTok{"Simple effects format di setiap platform (MSE model lengkap)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Simple effects format di setiap platform (MSE model
+lengkap)}\tabularnewline
+\toprule\noalign{}
+& Selisih\_Video\_Gambar & t & p\_value & p\_Bonferroni \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Selisih\_Video\_Gambar & t & p\_value & p\_Bonferroni \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Instagram & 0.276 & 1.3652 & 0.1849 & 0.5546 \\
+TikTok & 1.830 & 9.0518 & 0.0000 & 0.0000 \\
+YouTube & 0.904 & 4.4715 & 0.0002 & 0.0005 \\
+\end{longtable}
+
+\subsection{Tukey HSD pada Kombinasi
+Sel}\label{tukey-hsd-pada-kombinasi-sel}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tk\_sel }\OtherTok{\textless{}{-}} \FunctionTok{TukeyHSD}\NormalTok{(model\_iklan, }\AttributeTok{which =} \StringTok{"format:platform"}\NormalTok{)}
+\NormalTok{tk\_tab }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(tk\_sel}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{format:platform}\StringTok{\textasciigrave{}}\NormalTok{)}
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{round}\NormalTok{(tk\_tab[}\FunctionTok{order}\NormalTok{(tk\_tab}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{p adj}\StringTok{\textasciigrave{}}\NormalTok{), ][}\DecValTok{1}\SpecialCharTok{:}\DecValTok{6}\NormalTok{, ], }\DecValTok{4}\NormalTok{),}
+\AttributeTok{caption =} \StringTok{"Enam pasangan sel dengan p adj terkecil"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Enam pasangan sel dengan p adj terkecil}\tabularnewline
+\toprule\noalign{}
+& diff & lwr & upr & p adj \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& diff & lwr & upr & p adj \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gambar:YouTube-Video:TikTok & -1.872 & -2.4971 & -1.2469 & 0e+00 \\
+Video:TikTok-Gambar:TikTok & 1.830 & 1.2049 & 2.4551 & 0e+00 \\
+Video:TikTok-Gambar:Instagram & 1.424 & 0.7989 & 2.0491 & 0e+00 \\
+Video:TikTok-Video:Instagram & 1.148 & 0.5229 & 1.7731 & 1e-04 \\
+Video:YouTube-Video:TikTok & -0.968 & -1.5931 & -0.3429 & 9e-04 \\
+Video:YouTube-Gambar:YouTube & 0.904 & 0.2789 & 1.5291 & 2e-03 \\
+\end{longtable}
+
+\textbf{Kesimpulan untuk tim pemasaran}: kombinasi
+\textbf{Video--TikTok} menghasilkan \textbf{CTR} tertinggi dan berbeda
+signifikan dari kombinasi lainnya. Di Instagram, format gambar dan video
+tidak jauh berbeda, sehingga produksi video yang lebih mahal mungkin
+tidak sepadan di platform tersebut.
+
+──────────────────────────────────────
+
+\section{Asumsi dan Data Tidak
+Seimbang}\label{asumsi-dan-data-tidak-seimbang}
+
+\subsection{Asumsi}\label{asumsi}
+
+Asumsinya sama dengan One-Way ANOVA, diterapkan pada \textbf{setiap
+sel}: observasi independen,residual kira-kira normal, dan varians
+antarsel kira-kira sama.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{qqnorm}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_iklan), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{main =} \StringTok{"QQ{-}plot residual"}\NormalTok{)}
+\FunctionTok{qqline}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_iklan), }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{fitted}\NormalTok{(model\_iklan), }\FunctionTok{residuals}\NormalTok{(model\_iklan), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{"Mean sel (fitted)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Residual"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Residual vs fitted"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-13-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\NormalTok{sd\_sel }\OtherTok{\textless{}{-}} \FunctionTok{tapply}\NormalTok{(y, }\FunctionTok{list}\NormalTok{(A, B), sd)}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{max}\NormalTok{(sd\_sel) }\SpecialCharTok{/} \FunctionTok{min}\NormalTok{(sd\_sel), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 2.8
+\end{verbatim}
+
+\textbf{Replikasi wajib untuk menguji interaksi}. Jika setiap sel hanya
+berisi \textbf{satu} observasi (n = 1), SSE bernilai nol dan interaksi
+tidak dapat dipisahkan dari galat. Desain tanpa replikasi hanya dapat
+menguji efek utama dengan mengasumsikan tidak ada interaksi.
+
+\subsection{Data Tidak Seimbang: Urutan Faktor
+Berpengaruh}\label{data-tidak-seimbang-urutan-faktor-berpengaruh}
+
+Pada desain \textbf{seimbang}, \textbf{SS} setiap efek tidak bergantung
+pada urutan faktor dalam formula. Pada desain \textbf{tidak seimbang},
+aov() memakai \textbf{SS berurutan} (\emph{Type I}), sehingga hasil efek
+utama dapat berubah jika urutan faktor ditukar.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1302}\NormalTok{)}
+\NormalTok{iklan\_ts }\OtherTok{\textless{}{-}}\NormalTok{ iklan[}\SpecialCharTok{{-}}\FunctionTok{sample}\NormalTok{(}\FunctionTok{seq\_len}\NormalTok{(}\FunctionTok{nrow}\NormalTok{(iklan)), }\DecValTok{7}\NormalTok{), ] }\CommentTok{\# buang 7 observasi acak}
+\FunctionTok{table}\NormalTok{(iklan\_ts}\SpecialCharTok{$}\NormalTok{format, iklan\_ts}\SpecialCharTok{$}\NormalTok{platform)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        
+         Instagram TikTok YouTube
+  Gambar         2      4       4
+  Video          5      5       3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ss1 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(}\FunctionTok{aov}\NormalTok{(ctr }\SpecialCharTok{\textasciitilde{}}\NormalTok{ format }\SpecialCharTok{*}\NormalTok{ platform, }\AttributeTok{data =}\NormalTok{ iklan\_ts))[[}\DecValTok{1}\NormalTok{]][}\DecValTok{1}\SpecialCharTok{:}\DecValTok{2}\NormalTok{, }\StringTok{"Sum Sq"}\NormalTok{]}
+\NormalTok{ss2 }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(}\FunctionTok{aov}\NormalTok{(ctr }\SpecialCharTok{\textasciitilde{}}\NormalTok{ platform }\SpecialCharTok{*}\NormalTok{ format, }\AttributeTok{data =}\NormalTok{ iklan\_ts))[[}\DecValTok{1}\NormalTok{]][}\FunctionTok{c}\NormalTok{(}\DecValTok{2}\NormalTok{, }\DecValTok{1}\NormalTok{), }\StringTok{"Sum Sq"}\NormalTok{]}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{rbind}\NormalTok{(}\StringTok{"format ditulis dahulu"} \OtherTok{=}\NormalTok{ ss1, }\StringTok{"platform ditulis dahulu"} \OtherTok{=}\NormalTok{ ss2), }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+                          [,1]   [,2]
+format ditulis dahulu   5.8929 1.8014
+platform ditulis dahulu 5.6143 2.0801
+\end{verbatim}
+
+SS efek utama berubah menurut urutan. Untuk data tidak seimbang, praktik
+yang lebih disarankan adalah SS \emph{Type II} atau \emph{Type III}
+(misalnya fungsi \texttt{Anova()} dari paket \texttt{car}) -- di luar
+cakupan praktikum ini. Pesan pentingnya: \textbf{rancang studi seimbang
+bila memungkinkan}, dan laporkan jenis SS yang dipakai.
+
+──────────────────────────────────────
+
+\section{Studi Kasus Komprehensif: Vitamin C dan Pertumbuhan Gigi
+(ToothGrowth)}\label{studi-kasus-komprehensif-vitamin-c-dan-pertumbuhan-gigi-toothgrowth}
+
+\textbf{Konteks:} Dataset \texttt{ToothGrowth} mencatat panjang
+odontoblas (\texttt{len}) pada 60 marmut yang menerima vitamin C melalui
+dua cara (\texttt{supp}: jus jeruk \texttt{OJ} atau asam askorbat
+\texttt{VC}) dalam tiga dosis (\texttt{dose}: 0,5; 1; 2 mg/hari). Setiap
+kombinasi berisi 10 marmut -- desain faktorial \(2 \times 3\) yang
+seimbang. Pertanyaan: apakah cara pemberian dan dosis memengaruhi
+pertumbuhan, dan apakah pengaruh cara pemberian bergantung pada dosis?
+
+\subsection{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tg }\OtherTok{\textless{}{-}}\NormalTok{ ToothGrowth}
+\NormalTok{tg}\SpecialCharTok{$}\NormalTok{dose }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{dose)}
+\FunctionTok{table}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp, tg}\SpecialCharTok{$}\NormalTok{dose)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+    
+     0.5  1  2
+  OJ  10 10 10
+  VC  10 10 10
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{round}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len, }\FunctionTok{list}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp, tg}\SpecialCharTok{$}\NormalTok{dose), mean), }\DecValTok{2}\NormalTok{), }\AttributeTok{caption =} \StringTok{"Mean sel panjang odontoblas"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Mean sel panjang odontoblas}\tabularnewline
+\toprule\noalign{}
+& 0.5 & 1 & 2 \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& 0.5 & 1 & 2 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+OJ & 13.23 & 22.70 & 26.06 \\
+VC & 7.98 & 16.77 & 26.14 \\
+\end{longtable}
+
+──────────────────────────────────────
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{boxplot}\NormalTok{(len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp }\SpecialCharTok{+}\NormalTok{ dose, }\AttributeTok{data =}\NormalTok{ tg, }\AttributeTok{col =} \FunctionTok{rep}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"\#fdae6b"}\NormalTok{, }\StringTok{"\#9ecae1"}\NormalTok{), }\DecValTok{3}\NormalTok{), }\AttributeTok{las =} \DecValTok{2}\NormalTok{,}
+\AttributeTok{xlab =} \StringTok{""}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Panjang"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Distribusi per sel"}\NormalTok{)}
+\FunctionTok{interaction.plot}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{dose, tg}\SpecialCharTok{$}\NormalTok{supp, tg}\SpecialCharTok{$}\NormalTok{len, }\AttributeTok{type =} \StringTok{"b"}\NormalTok{, }\AttributeTok{pch =} \FunctionTok{c}\NormalTok{(}\DecValTok{16}\NormalTok{, }\DecValTok{17}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{,}
+\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#DD8452"}\NormalTok{, }\StringTok{"\#4C72B0"}\NormalTok{), }\AttributeTok{xlab =} \StringTok{"Dosis (mg/hari)"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Rata{-}rata panjang"}\NormalTok{,}
+\AttributeTok{trace.label =} \StringTok{"Cara"}\NormalTok{, }\AttributeTok{main =} \StringTok{"Plot interaksi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-19-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Langkah 2: Two-Way ANOVA}\label{langkah-2-two-way-anova}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_tg }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(len }\SpecialCharTok{\textasciitilde{}}\NormalTok{ supp }\SpecialCharTok{*}\NormalTok{ dose, }\AttributeTok{data =}\NormalTok{ tg)}
+\FunctionTok{summary}\NormalTok{(model\_tg)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            Df Sum Sq Mean Sq F value   Pr(>F)    
+supp         1  205.4   205.4  15.572 0.000231 ***
+dose         2 2426.4  1213.2  92.000  < 2e-16 ***
+supp:dose    2  108.3    54.2   4.107 0.021860 *  
+Residuals   54  712.1    13.2                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ss\_tg }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_tg)[[}\DecValTok{1}\NormalTok{]][[}\StringTok{"Sum Sq"}\NormalTok{]]}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{setNames}\NormalTok{(ss\_tg[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ (ss\_tg[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ ss\_tg[}\DecValTok{4}\NormalTok{]), }\FunctionTok{c}\NormalTok{(}\StringTok{"supp"}\NormalTok{, }\StringTok{"dose"}\NormalTok{, }\StringTok{"supp:dose"}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     supp      dose supp:dose 
+    0.224     0.773     0.132 
+\end{verbatim}
+
+\subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{qqnorm}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_tg), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{); }\FunctionTok{qqline}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_tg), }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{fitted}\NormalTok{(model\_tg), }\FunctionTok{residuals}\NormalTok{(model\_tg), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Fitted"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Residual"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-23-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{max}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len, }\FunctionTok{list}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp, tg}\SpecialCharTok{$}\NormalTok{dose), sd)) }\SpecialCharTok{/} \FunctionTok{min}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{len, }\FunctionTok{list}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{supp, tg}\SpecialCharTok{$}\NormalTok{dose), sd)), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 1.91
+\end{verbatim}
+
+\subsection{Langkah 4: Simple Effects Cara Pemberian di Setiap
+Dosis}\label{langkah-4-simple-effects-cara-pemberian-di-setiap-dosis}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{MSE\_tg }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_tg)[[}\DecValTok{1}\NormalTok{]][[}\StringTok{"Mean Sq"}\NormalTok{]][}\DecValTok{4}\NormalTok{]; dfE\_tg }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_tg)[[}\DecValTok{1}\NormalTok{]][[}\StringTok{"Df"}\NormalTok{]][}\DecValTok{4}\NormalTok{]}
+\NormalTok{simple\_tg }\OtherTok{\textless{}{-}} \FunctionTok{t}\NormalTok{(}\FunctionTok{sapply}\NormalTok{(}\FunctionTok{levels}\NormalTok{(tg}\SpecialCharTok{$}\NormalTok{dose), }\ControlFlowTok{function}\NormalTok{(ds) \{}
+\NormalTok{oj }\OtherTok{\textless{}{-}}\NormalTok{ tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"OJ"} \SpecialCharTok{\&}\NormalTok{ tg}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{==}\NormalTok{ ds]; vc }\OtherTok{\textless{}{-}}\NormalTok{ tg}\SpecialCharTok{$}\NormalTok{len[tg}\SpecialCharTok{$}\NormalTok{supp }\SpecialCharTok{==} \StringTok{"VC"} \SpecialCharTok{\&}\NormalTok{ tg}\SpecialCharTok{$}\NormalTok{dose }\SpecialCharTok{==}\NormalTok{ ds]}
+\NormalTok{se }\OtherTok{\textless{}{-}} \FunctionTok{sqrt}\NormalTok{(MSE\_tg }\SpecialCharTok{*}\NormalTok{ (}\DecValTok{1} \SpecialCharTok{/} \DecValTok{10} \SpecialCharTok{+} \DecValTok{1} \SpecialCharTok{/} \DecValTok{10}\NormalTok{)); t\_ }\OtherTok{\textless{}{-}}\NormalTok{ (}\FunctionTok{mean}\NormalTok{(oj) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(vc)) }\SpecialCharTok{/}\NormalTok{ se}
+\FunctionTok{c}\NormalTok{(}\AttributeTok{Selisih\_OJ\_VC =} \FunctionTok{mean}\NormalTok{(oj) }\SpecialCharTok{{-}} \FunctionTok{mean}\NormalTok{(vc), }\AttributeTok{t =}\NormalTok{ t\_,}
+\AttributeTok{p\_Bonferroni =} \FunctionTok{min}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{3} \SpecialCharTok{*} \DecValTok{2} \SpecialCharTok{*} \FunctionTok{pt}\NormalTok{(}\SpecialCharTok{{-}}\FunctionTok{abs}\NormalTok{(t\_), dfE\_tg)))}
+\NormalTok{\}))}
+\FunctionTok{kable}\NormalTok{(}\FunctionTok{round}\NormalTok{(simple\_tg, }\DecValTok{4}\NormalTok{), }\AttributeTok{caption =} \StringTok{"Efek cara pemberian (OJ {-} VC) di setiap dosis"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Efek cara pemberian (OJ - VC) di setiap dosis}\tabularnewline
+\toprule\noalign{}
+& Selisih\_OJ\_VC & t & p\_Bonferroni \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Selisih\_OJ\_VC & t & p\_Bonferroni \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.5 & 5.25 & 3.2327 & 0.0063 \\
+1 & 5.93 & 3.6514 & 0.0018 \\
+2 & -0.08 & -0.0493 & 1.0000 \\
+\end{longtable}
+
+\subsection{Pertanyaan Diskusi dan
+Jawaban}\label{pertanyaan-diskusi-dan-jawaban-9}
+
+\textbf{1. Apa hasil uji interaksi, dan apa artinya?}
+
+Interaksi \texttt{supp:dose} signifikan (\(p = 0.0219\)). Artinya,
+keunggulan jus jeruk dibanding asam askorbat tidak sama di setiap dosis
+-- terlihat dari garis yang menyempit dan bertemu pada dosis 2 mg.
+
+\textbf{2. Bagaimana menafsirkan efek utama?}
+
+Efek utama dosis sangat besar (\(\eta_p^2 = 0.77\)): panjang odontoblas
+meningkat tajam seiring dosis, untuk kedua cara pemberian. Efek utama
+cara pemberian juga signifikan, tetapi karena ada interaksi, pernyataan
+``OJ lebih baik'' harus diberi syarat.
+
+\textbf{3. Apa kesimpulan \emph{simple effects}?}
+
+Pada dosis 0,5 dan 1 mg/hari, OJ menghasilkan pertumbuhan yang jauh
+lebih besar daripada VC (signifikan setelah koreksi Bonferroni). Pada
+dosis 2 mg/hari, kedua cara praktis sama (selisih \(-0.08\), tidak
+signifikan).
+
+\textbf{4. Rekomendasi praktis?}
+
+Jika dosis rendah--sedang yang dipakai, pilih jus jeruk. Pada dosis
+tinggi, cara pemberian tidak lagi menentukan, sehingga pilihan dapat
+didasarkan pada biaya atau kemudahan.
+
+──────────────────────────────────────
+
+\section{Latihan Mandiri}\label{latihan-mandiri-9}
+
+\subsection{Latihan Utama: warpbreaks}\label{latihan-utama-warpbreaks}
+
+Dataset \texttt{warpbreaks} mencatat jumlah benang putus
+(\texttt{breaks}) pada alat tenun untuk dua jenis wol (\texttt{wool}:
+\texttt{A}, \texttt{B}) dan tiga tingkat tegangan (\texttt{tension}:
+\texttt{L}, \texttt{M}, \texttt{H}), masing-masing 9 ulangan.
+
+\subsubsection{Tugas 1: Periksa desain dan buat tabel mean
+sel}\label{tugas-1-periksa-desain-dan-buat-tabel-mean-sel}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{table}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{wool, warpbreaks}\SpecialCharTok{$}\NormalTok{tension)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+   
+    L M H
+  A 9 9 9
+  B 9 9 9
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{round}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{breaks, }\FunctionTok{list}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{wool, warpbreaks}\SpecialCharTok{$}\NormalTok{tension), mean), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+      L     M     H
+A 44.56 24.00 24.56
+B 28.22 28.78 18.78
+\end{verbatim}
+
+\subsubsection{Tugas 2: Buat plot interaksi dan duga ada tidaknya
+interaksi}\label{tugas-2-buat-plot-interaksi-dan-duga-ada-tidaknya-interaksi}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{interaction.plot}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{tension, warpbreaks}\SpecialCharTok{$}\NormalTok{wool, warpbreaks}\SpecialCharTok{$}\NormalTok{breaks, }\AttributeTok{type =} \StringTok{"b"}\NormalTok{,}
+\AttributeTok{pch =} \FunctionTok{c}\NormalTok{(}\DecValTok{16}\NormalTok{, }\DecValTok{17}\NormalTok{), }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{, }\AttributeTok{col =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#4C72B0"}\NormalTok{, }\StringTok{"\#DD8452"}\NormalTok{),}
+\AttributeTok{xlab =} \StringTok{"Tegangan"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Rata{-}rata benang putus"}\NormalTok{, }\AttributeTok{trace.label =} \StringTok{"Wol"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-28-1.pdf}}
+
+\textbf{Jawaban}: garis tidak sejajar -- pada tegangan rendah wol A jauh
+lebih banyak putus, sedangkan pada tegangan sedang wol B sedikit lebih
+banyak. Ada indikasi interaksi.
+
+\subsubsection{\texorpdfstring{Tugas 3: Jalankan Two-Way ANOVA dan
+hitung
+\(\eta_p^2\)}{Tugas 3: Jalankan Two-Way ANOVA dan hitung \textbackslash eta\_p\^{}2}}\label{tugas-3-jalankan-two-way-anova-dan-hitung-eta_p2}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_wb }\OtherTok{\textless{}{-}} \FunctionTok{aov}\NormalTok{(breaks }\SpecialCharTok{\textasciitilde{}}\NormalTok{ wool }\SpecialCharTok{*}\NormalTok{ tension, }\AttributeTok{data =}\NormalTok{ warpbreaks)}
+\FunctionTok{summary}\NormalTok{(model\_wb)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+             Df Sum Sq Mean Sq F value   Pr(>F)    
+wool          1    451   450.7   3.765 0.058213 .  
+tension       2   2034  1017.1   8.498 0.000693 ***
+wool:tension  2   1003   501.4   4.189 0.021044 *  
+Residuals    48   5745   119.7                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ss\_wb }\OtherTok{\textless{}{-}} \FunctionTok{summary}\NormalTok{(model\_wb)[[}\DecValTok{1}\NormalTok{]][[}\StringTok{"Sum Sq"}\NormalTok{]]}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{setNames}\NormalTok{(ss\_wb[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{/}\NormalTok{ (ss\_wb[}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{] }\SpecialCharTok{+}\NormalTok{ ss\_wb[}\DecValTok{4}\NormalTok{]), }\FunctionTok{c}\NormalTok{(}\StringTok{"wool"}\NormalTok{, }\StringTok{"tension"}\NormalTok{, }\StringTok{"wool:tension"}\NormalTok{)), }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+        wool      tension wool:tension 
+       0.073        0.261        0.149 
+\end{verbatim}
+
+\subsubsection{Tugas 4: Periksa asumsi}\label{tugas-4-periksa-asumsi}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{))}
+\FunctionTok{qqnorm}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_wb), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{); }\FunctionTok{qqline}\NormalTok{(}\FunctionTok{residuals}\NormalTok{(model\_wb), }\AttributeTok{col =} \StringTok{"firebrick"}\NormalTok{, }\AttributeTok{lwd =} \DecValTok{2}\NormalTok{)}
+\FunctionTok{plot}\NormalTok{(}\FunctionTok{fitted}\NormalTok{(model\_wb), }\FunctionTok{residuals}\NormalTok{(model\_wb), }\AttributeTok{pch =} \DecValTok{16}\NormalTok{, }\AttributeTok{col =} \StringTok{"\#4C72B0"}\NormalTok{, }\AttributeTok{xlab =} \StringTok{"Fitted"}\NormalTok{, }\AttributeTok{ylab =} \StringTok{"Residual"}\NormalTok{)}
+\FunctionTok{abline}\NormalTok{(}\AttributeTok{h =} \DecValTok{0}\NormalTok{, }\AttributeTok{lty =} \DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-13_files/figure-pdf/unnamed-chunk-31-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{par}\NormalTok{(}\AttributeTok{mfrow =} \FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{))}
+\FunctionTok{round}\NormalTok{(}\FunctionTok{max}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{breaks, }\FunctionTok{list}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{wool, warpbreaks}\SpecialCharTok{$}\NormalTok{tension), sd)) }\SpecialCharTok{/}
+\FunctionTok{min}\NormalTok{(}\FunctionTok{tapply}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{breaks, }\FunctionTok{list}\NormalTok{(warpbreaks}\SpecialCharTok{$}\NormalTok{wool, warpbreaks}\SpecialCharTok{$}\NormalTok{tension), sd)), }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 3.7
+\end{verbatim}
+
+\textbf{Jawaban}: residual agak menjulur kanan dan sebaran residual
+membesar pada nilai \emph{fitted} yang besar (data hitungan). Rasio SD
+antarsel melebihi 2. Hasil perlu dikonfirmasi, misalnya dengan
+transformasi akar kuadrat atau log.
+
+\subsubsection{Tugas 5: Tukey HSD untuk tegangan di setiap jenis
+wol}\label{tugas-5-tukey-hsd-untuk-tegangan-di-setiap-jenis-wol}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{tk\_wb }\OtherTok{\textless{}{-}} \FunctionTok{TukeyHSD}\NormalTok{(model\_wb, }\AttributeTok{which =} \StringTok{"wool:tension"}\NormalTok{)}
+\FunctionTok{round}\NormalTok{(tk\_wb}\SpecialCharTok{$}\StringTok{\textasciigrave{}}\AttributeTok{wool:tension}\StringTok{\textasciigrave{}}\NormalTok{[}\FunctionTok{c}\NormalTok{(}\StringTok{"A:M{-}A:L"}\NormalTok{, }\StringTok{"A:H{-}A:L"}\NormalTok{, }\StringTok{"A:H{-}A:M"}\NormalTok{, }\StringTok{"B:M{-}B:L"}\NormalTok{, }\StringTok{"B:H{-}B:L"}\NormalTok{, }\StringTok{"B:H{-}B:M"}\NormalTok{), ], }\DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+            diff      lwr     upr  p adj
+A:M-A:L -20.5556 -35.8619 -5.2492 0.0030
+A:H-A:L -20.0000 -35.3063 -4.6937 0.0041
+A:H-A:M   0.5556 -14.7508 15.8619 1.0000
+B:M-B:L   0.5556 -14.7508 15.8619 1.0000
+B:H-B:L  -9.4444 -24.7508  5.8619 0.4561
+B:H-B:M -10.0000 -25.3063  5.3063 0.3919
+\end{verbatim}
+
+\textbf{Jawaban}: untuk wol A, menaikkan tegangan dari rendah ke sedang
+atau tinggi menurunkan benang putus secara signifikan. Untuk wol B,
+\textbf{tidak ada} perbedaan antartegangan yang signifikan (semua p adj
+\textgreater{} 0,05), meskipun tegangan tinggi cenderung paling sedikit
+putus. Efek tegangan \textbf{bergantung} pada jenis wol -- inilah
+interaksi.
+
+\subsubsection{Tugas 6 (Tantangan): Ulangi dengan transformasi
+log}\label{tugas-6-tantangan-ulangi-dengan-transformasi-log}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(}\FunctionTok{aov}\NormalTok{(}\FunctionTok{log}\NormalTok{(breaks) }\SpecialCharTok{\textasciitilde{}}\NormalTok{ wool }\SpecialCharTok{*}\NormalTok{ tension, }\AttributeTok{data =}\NormalTok{ warpbreaks))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+             Df Sum Sq Mean Sq F value  Pr(>F)   
+wool          1  0.313  0.3125   2.234 0.14151   
+tension       2  2.176  1.0881   7.779 0.00118 **
+wool:tension  2  0.913  0.4566   3.264 0.04686 * 
+Residuals    48  6.714  0.1399                   
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+\end{verbatim}
+
+\textbf{Jawaban}: efek tegangan tetap sangat signifikan dan interaksi
+wol × tegangan tetap signifikan pada taraf 5\% (walaupun p-value-nya
+membesar, sekitar 0,047). Temuan utama bertahan, tetapi bukti interaksi
+tidak sekuat yang tampak pada skala asli -- contoh mengapa pemeriksaan
+asumsi penting sebelum menarik kesimpulan tegas.
+
+\subsection{Latihan Tambahan
+(Self-Check)}\label{latihan-tambahan-self-check-9}
+
+Kerjakan soal-soal berikut secara mandiri sebelum melihat kunci jawaban
+pada komentar kode.
+
+\textbf{Soal A}. Desain faktorial 3 × 4 dengan 5 ulangan per sel.
+Tentukan df setiap sumber variasi.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Kunci jawaban:}
+\CommentTok{\# A: 3 {-} 1 = 2 ; B: 4 {-} 1 = 3 ; AxB: 2 x 3 = 6 ; Residual: 3 x 4 x (5 {-} 1) = 48 ;}
+\CommentTok{\# Total: 60 {-} 1 = 59}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Soal B.} Lengkapi tabel: \(SSA = 120\) (\(df\) 1), \(SSB = 300\)
+(\(df\) 2), \(SSAB = 90\) (\(df\) 2), \(SSE = 540\) (\(df\) 24). Hitung
+\(MS\), \(F\), dan \emph{p-value} setiap efek.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Kunci jawaban:}
+\NormalTok{MSE }\OtherTok{\textless{}{-}} \DecValTok{540} \SpecialCharTok{/} \DecValTok{24} \CommentTok{\# 22.5}
+\NormalTok{F }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{A =} \DecValTok{120} \SpecialCharTok{/} \DecValTok{1}\NormalTok{, }\AttributeTok{B =} \DecValTok{300} \SpecialCharTok{/} \DecValTok{2}\NormalTok{, }\AttributeTok{AB =} \DecValTok{90} \SpecialCharTok{/} \DecValTok{2}\NormalTok{) }\SpecialCharTok{/}\NormalTok{ MSE }\CommentTok{\# 5.33, 6.67, 2.00}
+\FunctionTok{round}\NormalTok{(}\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pf}\NormalTok{(F, }\FunctionTok{c}\NormalTok{(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, }\DecValTok{2}\NormalTok{), }\DecValTok{24}\NormalTok{), }\DecValTok{4}\NormalTok{) }\CommentTok{\# 0.0299, 0.0050, 0.1573}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+     A      B     AB 
+0.0298 0.0050 0.1573 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Interaksi tidak signifikan {-}\textgreater{} efek utama A dan B dapat ditafsirkan langsung.}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Soal C.} Mean sel berikut: \(A_1B_1 = 10\), \(A_1B_2 = 20\),
+\(A_2B_1 = 20\), \(A_2B_2 = 10\). Hitung mean marginal \(A\) dan \(B\).
+Apakah ada efek utama? Apakah ada interaksi?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Kunci jawaban:}
+\CommentTok{\# Mean A1 = 15, A2 = 15 ; Mean B1 = 15, B2 = 15 {-}\textgreater{} efek utama A dan B sama{-}sama NOL}
+\CommentTok{\# Namun garis bersilangan sempurna {-}\textgreater{} interaksi sangat kuat.}
+\CommentTok{\# Kesimpulan "A dan B tidak berpengaruh" sangat menyesatkan tanpa melihat interaksi.}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{Soal D.} Mengapa desain dengan satu observasi per sel tidak
+dapat menguji interaksi?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Kunci jawaban:}
+\CommentTok{\# Dengan n = 1, setiap observasi sama dengan mean selnya sendiri sehingga SSE = 0 dan}
+\CommentTok{\# df galat = ab(n {-} 1) = 0. Tidak ada taksiran galat yang terpisah untuk menguji interaksi;}
+\CommentTok{\# variasi interaksi dan galat tercampur menjadi satu.}
+\end{Highlighting}
+\end{Shaded}
+
+──────────────────────────────────────
+
+\section{Kesalahan Umum dalam Two-Way
+ANOVA}\label{kesalahan-umum-dalam-two-way-anova}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Menjalankan dua \emph{One-Way} ANOVA terpisah} -- interaksi
+  tidak pernah diuji.
+\item
+  \textbf{Menafsirkan efek utama sebelum memeriksa interaksi} -- efek
+  utama bisa menyesatkan (bahkan tampak nol pada interaksi bersilangan).
+\item
+  \textbf{Memakai formula \texttt{A\ +\ B} padahal pertanyaannya
+  menyangkut interaksi} -- gunakan \texttt{A\ *\ B}.
+\item
+  \textbf{Membiarkan faktor numerik (misalnya dosis 0,5; 1; 2) sebagai
+  angka} -- \texttt{aov()} akan memperlakukannya sebagai satu prediktor
+  linear; ubah dengan \texttt{factor()}.
+\item
+  *\textbf{Menyimpulkan ``tidak ada interaksi'' dari garis yang sedikit
+  tidak sejajar} tanpa uji -- ketidaksejajaran kecil bisa karena variasi
+  acak.
+\item
+  \textbf{Menguji interaksi tanpa replikasi} -- tidak ada taksiran
+  galat.
+\item
+  \textbf{Mengabaikan urutan faktor pada data tidak seimbang} -- SS
+  berurutan berubah menurut urutan.
+\item
+  \textbf{Melakukan uji lanjut pada semua kombinasi tanpa koreksi} --
+  gunakan Tukey atau Bonferroni.
+\item
+  \textbf{Hanya melaporkan \emph{p-value}}-- sertakan mean sel, plot
+  interaksi, dan \(\eta_p^2\).
+\end{enumerate}
+
+──────────────────────────────────────
+
+\section{Cheat Sheet: Fungsi R yang
+Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-9}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4444}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5556}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Fungsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kegunaan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{expand.grid(...)} & Membuat semua kombinasi taraf faktor (desain
+faktorial) \\
+\texttt{factor(x)} & Mengubah variabel numerik (misalnya dosis) menjadi
+faktor \\
+\texttt{table(A,\ B)} & Memeriksa ukuran setiap sel (seimbang atau
+tidak) \\
+\texttt{tapply(y,\ list(A,\ B),\ mean)} & Tabel mean sel \\
+\texttt{interaction.plot(B,\ A,\ y)} & Plot interaksi \\
+\texttt{aov(y\ \textasciitilde{}\ A\ *\ B)} & \emph{Two-Way ANOVA}
+dengan interaksi (\texttt{A\ +\ B\ +\ A:B}) \\
+\texttt{aov(y\ \textasciitilde{}\ A\ +\ B)} & \emph{Two-Way ANOVA} tanpa
+interaksi \\
+\texttt{summary(model)} & Tabel ANOVA \\
+\texttt{TukeyHSD(model,\ which\ =\ "A:B")} & \emph{Tukey HSD} pada
+kombinasi sel \\
+\texttt{residuals()}, \texttt{fitted()} & Memeriksa asumsi \\
+\texttt{boxplot(y\ \textasciitilde{}\ A\ +\ B)} & Distribusi per sel \\
+\texttt{outer(x,\ y)} & Membangun matriks untuk perhitungan SS
+interaksi \\
+\end{longtable}
+}
+
+──────────────────────────────────────
+
+\section{Glosarium Istilah}\label{glosarium-istilah-9}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.6667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Istilah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Definisi Singkat
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Two-Way ANOVA} & ANOVA dengan dua faktor dan satu variabel
+dependen \\
+\textbf{Desain Faktorial} & Desain yang mengombinasikan setiap taraf
+satu faktor dengan setiap taraf faktor lain \\
+\textbf{Sel} & Satu kombinasi taraf dua faktor \\
+\textbf{Replikasi} & Banyaknya observasi per sel \\
+\textbf{Desain Seimbang} & Semua sel berukuran sama \\
+\textbf{Mean Marginal} & Mean satu taraf faktor, dirata-ratakan atas
+taraf faktor lain \\
+\textbf{Efek Utama} & Pengaruh rata-rata satu faktor, dirata-ratakan
+atas faktor lain \\
+\textbf{Efek Interaksi} & Kondisi ketika efek satu faktor bergantung
+pada taraf faktor lain \\
+\textbf{Plot Interaksi} & Grafik mean sel; garis tidak sejajar
+menandakan interaksi \\
+\textbf{Simple Effects} & Efek satu faktor pada satu taraf tertentu
+faktor lain \\
+\textbf{SSAB} & Jumlah kuadrat interaksi \\
+\textbf{Partial Eta Squared (\(\eta_p^2\))} &
+\(SS_{\text{efek}}/(SS_{\text{efek}} + SSE)\) \\
+\textbf{SS Type I (Berurutan)} & SS yang dihitung sesuai urutan faktor
+dalam formula \\
+\end{longtable}
+}
+
+──────────────────────────────────────
+
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-9}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{\emph{Two-Way} ANOVA} menganalisis dua faktor sekaligus dan
+  menguji tiga hipotesis: efek utama \(A\), efek utama \(B\), dan
+  interaksi \(A \times B\).
+\item
+  \textbf{Interaksi} berarti efek satu faktor bergantung pada taraf
+  faktor lain; terlihat sebagai garis tidak sejajar pada \textbf{plot
+  interaksi}.
+\item
+  \textbf{Dekomposisi}*: \(SST = SSA + SSB + SSAB + SSE\); setiap efek
+  diuji dengan \(F = MS_{\text{efek}}/MSE\).
+\item
+  \textbf{Tafsirkan interaksi dahulu}. Jika signifikan, jelaskan polanya
+  dengan \emph{simple effects} atau Tukey pada kombinasi sel, dan beri
+  syarat pada efek utama.
+\item
+  \textbf{Replikasi} diperlukan untuk menguji interaksi; \textbf{desain
+  seimbang} menghindari masalah urutan faktor.
+\end{enumerate}
+
+\textbf{Jembatan ke sesi berikutnya:} \emph{Two-Way} ANOVA menangani
+\textbf{beberapa faktor} tetapi hanya satu variabel dependen. Bagaimana
+jika kita mengukur beberapa respons sekaligus -- misalnya waktu
+penyelesaian tugas, skor kepuasan, \textbf{dan} jumlah kesalahan
+pengguna? Pertemuan 14 memperkenalkan \textbf{MANOVA}.
 
 \bookmarksetup{startatroot}
 
