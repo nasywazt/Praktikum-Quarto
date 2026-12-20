@@ -376,6 +376,9 @@ window.Quarto = {
 </div>
 </div>
 <p>Pendekatan 15 uji t “menemukan” perbedaan palsu jauh lebih sering dari 5%, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar 5%.</p>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Banyak uji t untuk banyak kelompok membuat peluang “menemukan” perbedaan palsu melonjak jauh di atas 5%. ANOVA menggantinya dengan satu uji.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -456,6 +459,7 @@ ratio of variances
 </section>
 <section id="logika-one-way-anova" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</h2>
+<p>Logika One-Way ANOVA adalah cara menguji apakah rata-rata tiga kelompok atau lebih sama, dengan membandingkan keragaman antar kelompok dan keragaman dalam kelompok.</p>
 <section id="hipotesis" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</h3>
 <p>Untuk k kelompok (satu faktor dengan k taraf):</p>
@@ -504,6 +508,9 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 <p>ANOVA memformalkan intuisi ini:</p>
 <p><span class="math display">\[F = \frac{\text{variasi antarkelompok (sinyal)}}{\text{variasi dalam kelompok (derau)}}\]</span></p>
 <p>Jika H0 benar, keduanya menaksir varians yang sama sehingga F ≈ 1. Nilai F yang jauh lebih besar dari 1 menjadi bukti melawan H0.</p>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; F = variasi antarkelompok (sinyal) dibagi variasi dalam kelompok (derau). H₁-nya cuma “setidaknya satu mean berbeda”, bukan “semua berbeda”.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -511,6 +518,7 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </section>
 <section id="dekomposisi-variasi" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</h2>
+<p>Dekomposisi variasi adalah pemecahan total variasi data menjadi dua bagian: variasi yang dijelaskan oleh perbedaan antar kelompok dan variasi yang berasal dari dalam kelompok itu sendiri.</p>
 <section id="rumus" class="level3" data-number="9.4.1">
 <h3 data-number="9.4.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">9.4.1</span> Rumus</h3>
 <p><strong>Notasi:</strong> <span class="math inline">\(k\)</span> kelompok, <span class="math inline">\(n_j\)</span> observasi di kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(N = \sum n_j\)</span>, <span class="math inline">\(\bar{y}_j\)</span> = mean kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(\bar{y}\)</span> = mean keseluruhan (<em>grand mean</em>).</p>
@@ -641,6 +649,9 @@ $Proyek
 </table>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Total variasi dipecah jadi dua: SST = SSB + SSW. SSB adalah variasi antar-mean kelompok, SSW adalah variasi data di dalam tiap kelompok.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -760,6 +771,9 @@ $Proyek
 </section>
 <section id="dengan-aov" class="level3" data-number="9.5.2">
 <h3 data-number="9.5.2" class="anchored" data-anchor-id="dengan-aov"><span class="header-section-number">9.5.2</span> Dengan aov()</h3>
+<blockquote class="blockquote">
+<p>aov() adalah fungsi di R untuk melakukan analisis varians (ANOVA). Fungsi ini membuat model ANOVA, lalu hasilnya dilihat dengan summary().</p>
+</blockquote>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>model_metode <span class="ot">&lt;-</span> <span class="fu">aov</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_metode)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -894,6 +908,9 @@ data:  skor and metode
 F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Asumsinya independen, residual kira-kira normal, dan varians sama. Kalau varians beda, pakai Welch ANOVA. ang dicek normalitasnya itu residual per kelompok, bukan data mentah gabungan.</p>
+</blockquote>
 <center>
 ──────────────────────────────────────
 </center>
@@ -1035,6 +1052,9 @@ Proyek-Diskusi     7 1.07437914 12.92562 0.0211259</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Eksplorasi: mengenali data dan menduga pakan mana yang tampak beda sebelum diuji.</p>
+</blockquote>
 </section>
 <section id="langkah-2-hipotesis-dan-anova" class="level3" data-number="9.8.2">
 <h3 data-number="9.8.2" class="anchored" data-anchor-id="langkah-2-hipotesis-dan-anova"><span class="header-section-number">9.8.2</span> Langkah 2: Hipotesis dan ANOVA</h3>
@@ -1058,6 +1078,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
       0.542 </code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; ANOVA: menguji apakah ada perbedaan berat antarpakan, dan seberapa besar (η²) supaya kita tahu seberapa besar perbedaannya, bukan hanya ada atau tidaknya.</p>
+</blockquote>
 </section>
 <section id="langkah-3-asumsi" class="level3" data-number="9.8.3">
 <h3 data-number="9.8.3" class="anchored" data-anchor-id="langkah-3-asumsi"><span class="header-section-number">9.8.3</span> Langkah 3: Asumsi</h3>
@@ -1093,6 +1116,9 @@ data:  weight and feed
 F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Asumsi: memastikan hasil ANOVA di Langkah 2 bisa dipercaya. Kalau residual tidak normal atau varians antarkelompok terlalu beda, p-value bisa menyesatkan, dan Welch ANOVA dipakai sebagai pengecekan silang.</p>
+</blockquote>
 </section>
 <section id="langkah-4-tukey-hsd" class="level3" data-number="9.8.4">
 <h3 data-number="9.8.4" class="anchored" data-anchor-id="langkah-4-tukey-hsd"><span class="header-section-number">9.8.4</span> Langkah 4: Tukey HSD</h3>
@@ -1233,6 +1259,9 @@ F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
 </div>
 </div>
 </div>
+<blockquote class="blockquote">
+<p>Interpretasi -&gt; Tukey HSD: menjawab pertanyaan kedua, yaitu pakan mana yang berbeda dari pakan mana. ANOVA hanya bilang “ada yang beda di suatu tempat”, jadi Tukey dibutuhkan untuk menunjuk pasangannya tanpa membuat kesalahan Tipe I membengkak.</p>
+</blockquote>
 </section>
 <section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="9.8.5">
 <h3 data-number="9.8.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.8.5</span> Pertanyaan Diskusi dan Jawaban</h3>

@@ -13819,6 +13819,12 @@ Banyak_uji_t   Satu_ANOVA
 Pendekatan 15 uji t ``menemukan'' perbedaan palsu jauh lebih sering dari
 5\%, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar 5\%.
 
+\begin{quote}
+Interpretasi -\textgreater{} Banyak uji t untuk banyak kelompok membuat
+peluang ``menemukan'' perbedaan palsu melonjak jauh di atas 5\%. ANOVA
+menggantinya dengan satu uji.
+\end{quote}
+
 ──────────────────────────────────────
 
 \section{Uji F: Membandingkan Dua
@@ -13926,6 +13932,10 @@ Welch (Pertemuan 11). Peran terpenting distribusi F justru ada di
 
 \section{Logika One-Way ANOVA}\label{logika-one-way-anova}
 
+Logika One-Way ANOVA adalah cara menguji apakah rata-rata tiga kelompok
+atau lebih sama, dengan membandingkan keragaman antar kelompok dan
+keragaman dalam kelompok.
+
 \subsection{Hipotesis}\label{hipotesis}
 
 Untuk k kelompok (satu faktor dengan k taraf):
@@ -13993,9 +14003,19 @@ ANOVA memformalkan intuisi ini:
 Jika H0 benar, keduanya menaksir varians yang sama sehingga F ≈ 1. Nilai
 F yang jauh lebih besar dari 1 menjadi bukti melawan H0.
 
+\begin{quote}
+Interpretasi -\textgreater{} F = variasi antarkelompok (sinyal) dibagi
+variasi dalam kelompok (derau). H₁-nya cuma ``setidaknya satu mean
+berbeda'', bukan ``semua berbeda''.
+\end{quote}
+
 ──────────────────────────────────────
 
 \section{Dekomposisi Variasi}\label{dekomposisi-variasi}
+
+Dekomposisi variasi adalah pemecahan total variasi data menjadi dua
+bagian: variasi yang dijelaskan oleh perbedaan antar kelompok dan
+variasi yang berasal dari dalam kelompok itu sendiri.
 
 \subsection{Rumus}\label{rumus}
 
@@ -14116,6 +14136,12 @@ Diskusi & 5 & 76 & -0.33 & 0.56 & 40 \\
 Proyek & 5 & 83 & 6.67 & 222.22 & 50 \\
 \end{longtable}
 
+\begin{quote}
+Interpretasi -\textgreater{} Total variasi dipecah jadi dua: SST = SSB +
+SSW. SSB adalah variasi antar-mean kelompok, SSW adalah variasi data di
+dalam tiap kelompok.
+\end{quote}
+
 ──────────────────────────────────────
 
 \section{Tabel ANOVA}\label{tabel-anova}
@@ -14203,6 +14229,11 @@ Total & 571.3333 & 14 & NA & NA & NA \\
 \end{verbatim}
 
 \subsection{Dengan aov()}\label{dengan-aov}
+
+\begin{quote}
+aov() adalah fungsi di R untuk melakukan analisis varians (ANOVA).
+Fungsi ini membuat model ANOVA, lalu hasilnya dilihat dengan summary().
+\end{quote}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14365,6 +14396,13 @@ data:  skor and metode
 F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022
 \end{verbatim}
 
+\begin{quote}
+Interpretasi -\textgreater{} Asumsinya independen, residual kira-kira
+normal, dan varians sama. Kalau varians beda, pakai Welch ANOVA. ang
+dicek normalitasnya itu residual per kelompok, bukan data mentah
+gabungan.
+\end{quote}
+
 ──────────────────────────────────────
 
 \section{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
@@ -14505,6 +14543,11 @@ casein & 12 & 323.6 & 64.4 \\
 \end{Highlighting}
 \end{Shaded}
 
+\begin{quote}
+Interpretasi -\textgreater{} Eksplorasi: mengenali data dan menduga
+pakan mana yang tampak beda sebelum diuji.
+\end{quote}
+
 \subsection{Langkah 2: Hipotesis dan
 ANOVA}\label{langkah-2-hipotesis-dan-anova}
 
@@ -14537,6 +14580,12 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 eta_kuadrat 
       0.542 
 \end{verbatim}
+
+\begin{quote}
+Interpretasi -\textgreater{} ANOVA: menguji apakah ada perbedaan berat
+antarpakan, dan seberapa besar (η²) supaya kita tahu seberapa besar
+perbedaannya, bukan hanya ada atau tidaknya.
+\end{quote}
 
 \subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi}
 
@@ -14577,6 +14626,13 @@ eta_kuadrat
 data:  weight and feed
 F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08
 \end{verbatim}
+
+\begin{quote}
+Interpretasi -\textgreater{} Asumsi: memastikan hasil ANOVA di Langkah 2
+bisa dipercaya. Kalau residual tidak normal atau varians antarkelompok
+terlalu beda, p-value bisa menyesatkan, dan Welch ANOVA dipakai sebagai
+pengecekan silang.
+\end{quote}
 
 \subsection{Langkah 4: Tukey HSD}\label{langkah-4-tukey-hsd}
 
@@ -14625,6 +14681,13 @@ casein-sunflower & -5.333 & -71.087 & 60.421 & 1.000 \\
 \end{Shaded}
 
 \pandocbounded{\includegraphics[keepaspectratio]{chapters/bab-12_files/figure-pdf/unnamed-chunk-35-1.pdf}}
+
+\begin{quote}
+Interpretasi -\textgreater{} Tukey HSD: menjawab pertanyaan kedua, yaitu
+pakan mana yang berbeda dari pakan mana. ANOVA hanya bilang ``ada yang
+beda di suatu tempat'', jadi Tukey dibutuhkan untuk menunjuk pasangannya
+tanpa membuat kesalahan Tipe I membengkak.
+\end{quote}
 
 \subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-8}

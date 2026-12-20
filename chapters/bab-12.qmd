@@ -89,6 +89,8 @@ var.test(mesin_A, mesin_B)
 
 ## Logika One-Way ANOVA
 
+Logika One-Way ANOVA adalah cara menguji apakah rata-rata tiga kelompok atau lebih sama, dengan membandingkan keragaman antar kelompok dan keragaman dalam kelompok.
+
 ### Hipotesis
 
 Untuk k kelompok (satu faktor dengan k taraf):
@@ -138,9 +140,13 @@ $$F = \frac{\text{variasi antarkelompok (sinyal)}}{\text{variasi dalam kelompok 
 
 Jika H0 benar, keduanya menaksir varians yang sama sehingga F ≈ 1. Nilai F yang jauh lebih besar dari 1 menjadi bukti melawan H0.
 
+> Interpretasi -> F = variasi antarkelompok (sinyal) dibagi variasi dalam kelompok (derau). H₁-nya cuma "setidaknya satu mean berbeda", bukan "semua berbeda".
+
 <center>──────────────────────────────────────</center>
 
 ## Dekomposisi Variasi
+
+Dekomposisi variasi adalah pemecahan total variasi data menjadi dua bagian: variasi yang dijelaskan oleh perbedaan antar kelompok dan variasi yang berasal dari dalam kelompok itu sendiri.
 
 ### Rumus
 
@@ -189,6 +195,8 @@ Kontribusi_SSW = as.numeric(tapply((y - mean_g[g])^2, g, sum))
 ), digits = 2, caption = "Tabel bantu dekomposisi variasi")
 ```
 
+> Interpretasi -> Total variasi dipecah jadi dua: SST = SSB + SSW. SSB adalah variasi antar-mean kelompok, SSW adalah variasi data di dalam tiap kelompok.
+
 <center>──────────────────────────────────────</center>
 
 ## Tabel ANOVA
@@ -223,6 +231,8 @@ qf(0.95, dfB, dfW) # F kritis pada alpha = 0,05
 
 ### Dengan aov()
 
+> aov() adalah fungsi di R untuk melakukan analisis varians (ANOVA). Fungsi ini membuat model ANOVA, lalu hasilnya dilihat dengan summary().
+
 ```{r}
 model_metode <- aov(skor ~ metode, data = metode)
 summary(model_metode)
@@ -248,7 +258,6 @@ F = summary(aov(skor ~ metode, data = dua))[[1]][["F value"]][1])
 ```
 
 <center>──────────────────────────────────────</center>
-
 
 ## Asumsi dan Alternatif
 
@@ -281,6 +290,8 @@ bartlett.test(skor ~ metode, data = metode)
 
 Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio SD di bawah 2 asumsi terpenuhi secara wajar.
 
+
+
 ### Welch ANOVA
 
 Seperti uji t Welch, **Welch ANOVA** tidak mengasumsikan varians sama:
@@ -292,6 +303,8 @@ oneway.test(skor ~ metode, data = metode) # Welch (var.equal = FALSE)
 ```{r}
 oneway.test(skor ~ metode, data = metode, var.equal = TRUE) # sama dengan aov()
 ```
+
+> Interpretasi -> Asumsinya independen, residual kira-kira normal, dan varians sama. Kalau varians beda, pakai Welch ANOVA. ang dicek normalitasnya itu residual per kelompok, bukan data mentah gabungan.
 
 <center>──────────────────────────────────────</center>
 
@@ -361,6 +374,8 @@ pch = 16, col = rgb(0, 0, 0, 0.4))
 par(mar = c(5, 4, 4, 2) + 0.1)
 ```
 
+> Interpretasi -> Eksplorasi: mengenali data dan menduga pakan mana yang tampak beda sebelum diuji.
+
 ### Langkah 2: Hipotesis dan ANOVA
 
 $H_0$: rata-rata berat sama untuk keenam pakan; $H_1$: setidaknya satu pakan berbeda; $\alpha = 0{,}05$.
@@ -374,6 +389,8 @@ summary(model_ck)
 ss_ck <- summary(model_ck)[[1]][["Sum Sq"]]
 c(eta_kuadrat = round(ss_ck[1] / sum(ss_ck), 3))
 ```
+
+> Interpretasi -> ANOVA: menguji apakah ada perbedaan berat antarpakan, dan seberapa besar (η²) supaya kita tahu seberapa besar perbedaannya, bukan hanya ada atau tidaknya.
 
 ### Langkah 3: Asumsi
 
@@ -395,6 +412,8 @@ round(max(sd_ck) / min(sd_ck), 2)
 oneway.test(weight ~ feed, data = ck) # pembanding yang tidak mengasumsikan varians sama
 ```
 
+> Interpretasi -> Asumsi: memastikan hasil ANOVA di Langkah 2 bisa dipercaya. Kalau residual tidak normal atau varians antarkelompok terlalu beda, p-value bisa menyesatkan, dan Welch ANOVA dipakai sebagai pengecekan silang.
+
 ### Langkah 4: Tukey HSD
 
 ```{r}
@@ -407,6 +426,8 @@ kable(round(tk_tab[order(tk_tab$`p adj`), 1:4], 3), caption = "Tukey HSD: semua 
 ```{r}
 par(mar = c(5, 12, 3, 2)); plot(tk, las = 1, cex.axis = 0.7); par(mar = c(5, 4, 4, 2) + 0.1)
 ```
+
+> Interpretasi -> Tukey HSD: menjawab pertanyaan kedua, yaitu pakan mana yang berbeda dari pakan mana. ANOVA hanya bilang "ada yang beda di suatu tempat", jadi Tukey dibutuhkan untuk menunjuk pasangannya tanpa membuat kesalahan Tipe I membengkak.
 
 ### Pertanyaan Diskusi dan Jawaban
 

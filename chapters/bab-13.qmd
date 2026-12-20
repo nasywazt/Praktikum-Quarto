@@ -1,5 +1,7 @@
 # Two-Way ANOVA
 
+> Two-Way ANOVA adalah ANOVA yang menguji pengaruh dua faktor sekaligus terhadap satu variabel numerik, dengan tiga hal yang diuji
+
 ## Konsep Desain Faktorial
 
 | Istilah | Arti | Contoh iklan |
@@ -33,6 +35,8 @@ head(iklan)
 ```{r}
 table(iklan$format, iklan$platform) # desain seimbang: 5 per sel
 ```
+
+> Interpretasi -> Tiap taraf satu faktor dikombinasikan dengan tiap taraf faktor lain. Yang dilihat ada tiga: efek utama A, efek utama B, dan interaksi. Garis yang tidak sejajar di plot interaksi menandakan interaksi.
 
 ## table(iklan$format, iklan$platform) # desain seimbang: 5 per sel
 
@@ -102,6 +106,8 @@ Pada pola **bersilangan***, rata-rata marginal A1 dan A2 **sama persis** – efe
 <center>──────────────────────────────────────</center>
 
 ## Model dan Dekomposisi Variasi
+
+
 
 ### Model Two-Way ANOVA
 
