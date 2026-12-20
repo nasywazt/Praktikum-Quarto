@@ -38,7 +38,7 @@ table(iklan$format, iklan$platform) # desain seimbang: 5 per sel
 
 > Interpretasi -> Tiap taraf satu faktor dikombinasikan dengan tiap taraf faktor lain. Yang dilihat ada tiga: efek utama A, efek utama B, dan interaksi. Garis yang tidak sejajar di plot interaksi menandakan interaksi.
 
-## table(iklan$format, iklan$platform) # desain seimbang: 5 per sel
+## Efek Utama dan Efek Interaksi
 
 ### Tabel Mean Sel dan Mean Marginal
 
